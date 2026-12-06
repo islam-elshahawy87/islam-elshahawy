@@ -39,10 +39,10 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
  ['youtube','instagram','tiktok','facebook'].forEach(function(k){var p=PL.platforms[k];if(!p)return;
   h+='<div class="card"><div class="row"><span class="ttl">'+PN[k]+'</span>'+(p.status==='ok'?'<span class="badge b-done">اتقرا</span>':'<span class="badge">'+(p.status==='not_collected'?'مش بيتجمع':'فشل')+'</span>')+'</div>';
   if(p.status!=='ok'){h+='<div class="meta">'+esc(p.note||'')+'</div></div>';return}
-  var vs=p.videos||[],tv=sumOf(vs,'views'),tc=sumOf(vs,'comments'),tl=sumOf(vs,'likes');
+  var vs=p.videos||[],tv=vs.length?sumOf(vs,'views'):null,tc=vs.length?sumOf(vs,'comments'):null,tl=vs.length?sumOf(vs,'likes'):null;
   var likes=k==='tiktok'?p.likes_total:tl;
-  h+='<div class="grid" style="margin-top:10px">'+stat(nf(p.followers),'متابعين')+stat(nf(tv),'مشاهدات (مجموع '+vs.length+' فيديو)')+stat(nf(likes),k==='tiktok'?'لايكات الحساب':'لايكات')+stat(nf(tc),'كومنتات')+'</div>';
-  h+='<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>'+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+'</div>'});
+  h+='<div class="grid" style="margin-top:10px">'+(p.followers==null&&p.followers_display?stat(esc(p.followers_display),'متابعين (تقريبي)'):stat(nf(p.followers),'متابعين'))+stat(nf(tv),(vs.length?'مشاهدات (مجموع '+vs.length+' فيديو)':'مشاهدات'))+stat(nf(likes),k==='tiktok'?'لايكات الحساب':'لايكات')+stat(nf(tc),'كومنتات')+'</div>';
+  h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+'</div>'});
  return h+'<p class="note">"—" معناها الرقم مش متاح من المصدر. مفيش أي رقم متقدّر.</p>'}
 var R={
 plat:platCards,

@@ -1,0 +1,102 @@
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var D=null,page='home',view='cards';
+function b64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var LS='amrlocal',MODE='login',KEY=null,SALT=null,IT=200000;
+async function kdf(pw,salt,it){var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:it,hash:'SHA-256'},m,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])}
+async function dec(key,iv,ct){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct)))}
+function rawStr(a){return btoa(String.fromCharCode.apply(null,new Uint8Array(a)))}
+async function seal(data){var iv=crypto.getRandomValues(new Uint8Array(12));
+ var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},KEY,new TextEncoder().encode(JSON.stringify(data)));
+ localStorage.setItem(LS,JSON.stringify({salt:rawStr(SALT),iv:rawStr(iv),it:IT,ct:rawStr(ct)}))}
+async function after(remember){if(remember)localStorage.setItem('amrk',rawStr(await crypto.subtle.exportKey('raw',KEY)));else localStorage.removeItem('amrk')}
+async function setup(pw,remember){SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await kdf(pw,SALT,IT);D={empty:true};await seal(D);await after(remember)}
+async function login(pw,remember){try{var L=JSON.parse(localStorage.getItem(LS));SALT=b64(L.salt);IT=L.it;KEY=await kdf(pw,SALT,IT);D=await dec(KEY,b64(L.iv),b64(L.ct));await after(remember);return true}catch(e){return false}}
+async function tryStored(){var s=localStorage.getItem('amrk'),l=localStorage.getItem(LS);if(!s||!l)return false;try{var L=JSON.parse(l);SALT=b64(L.salt);IT=L.it;
+ KEY=await crypto.subtle.importKey('raw',b64(s),'AES-GCM',true,['encrypt','decrypt']);D=await dec(KEY,b64(L.iv),b64(L.ct));return true}catch(e){return false}}
+function gateMode(){MODE=localStorage.getItem(LS)?'login':'setup';var s=MODE==='setup';$('pw2').hidden=!s;$('gsub').textContent=s?'حدد كود تدخل بيه. 6 حروف على الأقل. مفيش حد هيعرفه غيرك.':'ادخل الكود.';$('gbtn').textContent=s?'حفظ الكود ودخول':'دخول';$('pw').setAttribute('autocomplete',s?'new-password':'current-password')}
+function valid(j){return j&&j.app&&Array.isArray(j.projects)&&j.week&&j.totals&&Array.isArray(j.activity)&&Array.isArray(j.followups)&&Array.isArray(j.stale)&&Array.isArray(j.ideas)&&Array.isArray(j.smart)}
+async function doImport(file){var m=$('imsg');m.hidden=false;m.className='note';m.textContent='بقرا الملف...';
+ try{var j=JSON.parse(await file.text());if(!valid(j))throw 0;D=j;await seal(D);show()}catch(e){m.className='err';m.textContent='الملف مش صالح. اختار ملف البيانات اللي اتسلمك.'}}
+function importBox(){return '<div class="card"><div class="ttl">حمّل ملف البيانات</div><p class="meta">اختار الملف من جهازك. هيتشفّر بالكود بتاعك ويتخزن في المتصفح ده بس.</p><input type="file" id="imp" accept=".json,application/json"><p id="imsg" class="note" hidden></p></div>'}
+var PAGES=[['home','◎','نظرة عامة'],['plat','▣','المنصات'],['smart','✓','مهام'],['forget','!','ممكن تنساها'],['proj','▦','مشاريع'],['follow','↺','متابعات'],['ideas','✦','أفكار'],['log','≡','النشاط'],['week','▤','الأسبوع']];
+function counts(){var t={open:0,done:0,canc:0,all:0};D.projects.forEach(function(p){p.tasks.forEach(function(k){t.all++;if(k.status==='open')t.open++;else if(k.status==='completed')t.done++;else t.canc++})});return t}
+function empty(m){return '<div class="empty">'+esc(m)+'</div>'}
+function stat(n,l){return '<div class="stat"><b>'+n+'</b><span>'+esc(l)+'</span></div>'}
+function badge(s){return s==='open'?'<span class="badge b-open">مفتوحة</span>':s==='completed'?'<span class="badge b-done">خلصت</span>':'<span class="badge">ملغية</span>'}
+var PL=null,PLERR=false;
+try{PL=JSON.parse(localStorage.getItem('amrplat'))}catch(e){}
+function loadPlat(){return fetch('platforms.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){PL=j;PLERR=false;try{localStorage.setItem('amrplat',JSON.stringify(j))}catch(e){}}).catch(function(){PLERR=true}).then(function(){if(!$('shell').hidden&&(page==='plat'||D.empty))render()})}
+function nf(v){return v==null?'—':Number(v).toLocaleString('en-US')}
+function sumOf(vs,k){var t=0;for(var i=0;i<vs.length;i++){if(vs[i][k]==null)return null;t+=vs[i][k]}return t}
+var PN={youtube:'يوتيوب',instagram:'انستجرام',tiktok:'تيك توك',facebook:'فيسبوك'};
+function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقدرتش أجيب أرقام المنصات ومفيش نسخة محفوظة.':'بجيب الأرقام...');
+ var age=(Date.now()-Date.parse(PL.generated_at))/36e5,old=age>5;
+ var h='<h2>المنصات</h2><p class="note">آخر تحديث: '+esc(PL.generated_label)+((PLERR||!navigator.onLine)?' · النت مقطوع أو الملف مش متاح، دي آخر نسخة محفوظة':'')+'</p>'+(old?'<div class="stale" style="margin:8px 0">آخر قراءة من '+Math.floor(age)+' ساعة. الأرقام ممكن تكون قديمة.</div>':'');
+ ['youtube','instagram','tiktok','facebook'].forEach(function(k){var p=PL.platforms[k];if(!p)return;
+  h+='<div class="card"><div class="row"><span class="ttl">'+PN[k]+'</span>'+(p.status==='ok'?'<span class="badge b-done">اتقرا</span>':'<span class="badge">'+(p.status==='not_collected'?'مش بيتجمع':'فشل')+'</span>')+'</div>';
+  if(p.status!=='ok'){h+='<div class="meta">'+esc(p.note||'')+'</div></div>';return}
+  var vs=p.videos||[],tv=sumOf(vs,'views'),tc=sumOf(vs,'comments'),tl=sumOf(vs,'likes');
+  var likes=k==='tiktok'?p.likes_total:tl;
+  h+='<div class="grid" style="margin-top:10px">'+stat(nf(p.followers),'متابعين')+stat(nf(tv),'مشاهدات (مجموع '+vs.length+' فيديو)')+stat(nf(likes),k==='tiktok'?'لايكات الحساب':'لايكات')+stat(nf(tc),'كومنتات')+'</div>';
+  h+='<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>'+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+'</div>'});
+ return h+'<p class="note">"—" معناها الرقم مش متاح من المصدر. مفيش أي رقم متقدّر.</p>'}
+var R={
+plat:platCards,
+home:function(){var c=counts(),pr=D.projects.filter(function(p){return p.total});
+ return '<h2>نظرة عامة</h2><div class="grid">'+stat(pr.length,'مشاريع')+stat(c.all,'مهام مسجّلة')+stat(c.open,'مفتوحة')+stat(c.done,'خلصت')+stat(D.followups.length,'مستنية ردك')+stat(D.stale.length,'من غير حركة 48 ساعة+')+'</div><p class="note">'+esc(D.source)+'</p>'
+ +'<h2>المشاريع المفتوحة</h2>'+(pr.filter(function(p){return p.open}).sort(function(a,b){return b.open-a.open}).map(function(p){return '<div class="card"><div class="row"><span class="ttl">'+esc(p.name)+'</span><span class="badge b-open">'+p.open+' مفتوحة</span></div><div class="meta">آخر حركة: '+esc(p.last_label||'غير معروف')+'</div></div>'}).join('')||empty('مفيش مشاريع مفتوحة'))},
+smart:function(){return '<h2>المهام الذكية</h2>'+(D.smart.length?D.smart.map(function(s){return '<div class="card'+(s.k==='wait'?' hi':'')+'"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge '+(s.k==='wait'?'b-wait':'b-stale')+'">'+(s.k==='wait'?'مستنية ردك':'واقفة')+'</span></div><div class="meta">'+esc(s.project)+' · '+esc(s.why)+'</div></div>'}).join(''):empty('مفيش مهام محتاجة تدخل دلوقتي'))},
+forget:function(){return '<h2>حاجات ممكن تنساها</h2><p class="note">مهام مفتوحة مفيش عليها حركة 48 ساعة أو أكتر.</p>'+(D.stale.length?D.stale.map(function(s){return '<div class="card"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge b-stale">'+esc(s.age)+'</span></div><div class="meta">'+esc(s.project)+'</div></div>'}).join(''):empty('مفيش حاجة واقفة'))},
+proj:function(){var pr=D.projects.filter(function(p){return p.total});
+ var h='<h2>المشاريع</h2><div class="seg"><button data-v="cards" class="'+(view==='cards'?'on':'')+'">كروت</button><button data-v="kan" class="'+(view==='kan'?'on':'')+'">كانبان</button></div>';
+ if(view==='kan'){var cols=[['open','مفتوحة'],['completed','خلصت']];
+  return h+'<div class="kan">'+cols.map(function(c){var items=[];pr.forEach(function(p){p.tasks.forEach(function(k){if(k.status===c[0])items.push([p,k])})});
+   return '<div><h3>'+c[1]+' ('+items.length+')</h3>'+(items.slice(0,25).map(function(x){return '<div class="k">'+esc(x[1].title)+'<div class="meta">'+esc(x[0].name)+'</div></div>'}).join('')||empty('فاضي'))+(items.length>25?'<p class="note">و'+(items.length-25)+' كمان</p>':'')+'</div>'}).join('')+'</div>'}
+ return h+pr.map(function(p){var pct=p.total?Math.round(p.done/p.total*100):0;
+  return '<div class="card"><details><summary><div class="row"><span class="ttl">'+esc(p.name)+'</span><span class="badge">'+p.total+' مهمة</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="meta">'+p.open+' مفتوحة · '+p.done+' خلصت'+(p.canceled?' · '+p.canceled+' ملغية':'')+' · آخر حركة '+esc(p.last_label||'؟')+'</div></summary>'
+  +p.tasks.map(function(k){return '<div class="task '+(k.status==='completed'?'done':k.status==='open'?'':'canc')+'"><span class="dot"></span><span>'+esc(k.title)+'</span><span class="age">'+(k.status==='open'?esc(k.age):'')+'</span></div>'}).join('')+'</details></div>'}).join('')},
+follow:function(){return '<h2>المتابعات</h2><p class="note">مهام مفتوحة شغّالة عندك إنت.</p>'+(D.followups.length?D.followups.map(function(s){return '<div class="card hi"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge b-wait">'+esc(s.age)+'</span></div><div class="meta">'+esc(s.project)+'</div></div>'}).join(''):empty('مفيش متابعات'))},
+ideas:function(){return '<h2>الأفكار</h2>'+(D.ideas.length?D.ideas.map(function(s){return '<div class="card"><div class="row"><span class="ttl">'+esc(s.title)+'</span>'+badge(s.status)+'</div>'+(s.note?'<div class="meta">'+esc(s.note)+'</div>':'')+'</div>'}).join(''):empty('مفيش أفكار مسجّلة'))},
+log:function(){return '<h2>سجل النشاط</h2><p class="note">آخر '+D.activity.length+' حركة خلال 14 يوم.</p>'+(D.activity.length?'<div class="tl">'+D.activity.map(function(a){return '<div class="ev"><div class="t">'+esc(a.at_h)+' · '+esc(a.project)+'</div><div class="x">'+esc(a.text)+'</div></div>'}).join('')+'</div>':empty('مفيش نشاط'))},
+week:function(){var w=D.week;return '<h2>الأسبوع: آخر 7 أيام</h2><div class="grid">'+stat(w.closed,'مهام اتقفلت')+stat(w.moves,'حركات اتسجلت')+'</div>'
+ +'<div class="card"><div class="meta">أعلى مشروع مفتوح</div><div class="ttl">'+esc(w.top_open.name)+'</div><div class="meta">'+w.top_open.n+' مفتوحة (الرقم شامل شغل قديم)</div></div>'
+ +'<div class="card"><div class="meta">أكتر مشروع اتحرك</div><div class="ttl">'+esc(w.top_move.name)+'</div><div class="meta">'+w.top_move.n+' حركة</div></div>'
+ +'<h2>كارت الأسبوع</h2><canvas id="cv" width="1080" height="1350"></canvas><a class="btn" id="dl" download="islam-elshahawy-week.png">تحميل الكارت</a><h2>تحديث البيانات</h2>'+importBox()},
+};
+function drawCard(){var cv=$('cv');if(!cv)return;var x=cv.getContext('2d'),w=D.week,c=counts();
+ x.fillStyle='#0a0c11';x.fillRect(0,0,1080,1350);x.direction='rtl';x.textAlign='right';
+ x.fillStyle='#12161f';x.fillRect(900,70,110,110);x.fillStyle='#b9a7ff';x.font='italic 800 80px sans-serif';x.textAlign='center';x.fillText('I',955,150);
+ x.textAlign='right';x.fillStyle='#e9eaf2';x.font='700 54px sans-serif';x.fillText('حصيلة الأسبوع',860,130);
+ x.fillStyle='#8b90a3';x.font='30px sans-serif';x.fillText('آخر 7 أيام · من '+w.start+' لحد '+D.generated_label.slice(0,5),860,175);
+ function box(i,n,l,sub){var xx=1010-(i%2)*500,y=260+Math.floor(i/2)*270;x.fillStyle='#141821';x.fillRect(xx-460,y,460,240);
+  x.fillStyle='#b9a7ff';x.font='700 110px sans-serif';x.fillText(String(n),xx-30,y+130);x.fillStyle='#e9eaf2';x.font='34px sans-serif';x.fillText(l,xx-30,y+185);
+  if(sub){x.fillStyle='#8b90a3';x.font='24px sans-serif';x.fillText(sub,xx-30,y+222)}}
+ box(0,w.closed,'مهام اتقفلت');box(1,w.moves,'حركات اتسجلت');box(2,c.open,'مفتوحة دلوقتي','الرقم شامل شغل قديم');box(3,D.followups.length,'مستنية ردك');
+ x.fillStyle='#8b90a3';x.font='30px sans-serif';x.fillText('أعلى مشروع مفتوح',1010,860);x.fillStyle='#e9eaf2';x.font='700 44px sans-serif';x.fillText(w.top_open.name+' ('+w.top_open.n+')',1010,915);
+ x.fillStyle='#8b90a3';x.font='30px sans-serif';x.fillText('أكتر مشروع اتحرك',1010,1000);x.fillStyle='#e9eaf2';x.font='700 44px sans-serif';x.fillText(w.top_move.name+' ('+w.top_move.n+' حركة)',1010,1055);
+ x.fillStyle='#5d6274';x.font='24px sans-serif';x.textAlign='center';x.fillText('Islam Elshahawy · محسوب من سجل المهام ' + D.generated_label,540,1290);
+ $('dl').href=cv.toDataURL('image/png')}
+function render(){if(D.empty){$('app').innerHTML='<div class="fade"><h2>مفيش بيانات</h2>'+empty('مفيش بيانات — حمّل ملفك')+importBox()+platCards()+'</div>';$('nav').innerHTML='';return}
+ $('app').innerHTML='<div class="fade">'+R[page]()+'</div>';
+ $('nav').innerHTML=PAGES.map(function(p){return '<button data-p="'+p[0]+'" class="'+(p[0]===page?'on':'')+'"><i>'+p[1]+'</i>'+p[2]+'</button>'}).join('');
+ if(page==='week')drawCard();window.scrollTo(0,0)}
+function stale(off){var s=$('stale');if(off&&!D.empty){s.hidden=false;s.textContent='النت مقطوع. دي بيانات قديمة من '+D.generated_label+', مش محدّثة.'}else s.hidden=true}
+function show(){loadPlat();$('gate').hidden=true;$('shell').hidden=false;$('stamp').textContent=D.empty?'مفيش بيانات':'آخر تحديث للبيانات '+D.generated_label;$('foot').textContent='Islam Elshahawy';render();check()}
+function check(){if(!navigator.onLine){stale(true);return}
+ fetch('manifest.webmanifest',{cache:'no-store'}).then(function(r){stale(!r.ok)}).catch(function(){stale(true)})}
+window.addEventListener('online',function(){check();loadPlat()});document.addEventListener('visibilitychange',function(){if(!document.hidden)loadPlat()});setInterval(function(){if(!document.hidden&&!$('shell').hidden)loadPlat()},600000);window.addEventListener('offline',check);
+document.addEventListener('change',function(e){if(e.target.id==='imp'&&e.target.files[0])doImport(e.target.files[0])});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){page=b.dataset.p;render();return}var v=e.target.closest('[data-v]');if(v){view=v.dataset.v;render()}});
+$('gf').addEventListener('submit',async function(e){e.preventDefault();var ge=$('ge'),pw=$('pw').value;ge.hidden=true;
+ if(MODE==='setup'){if(pw.length<6){ge.textContent='الكود لازم يكون 6 حروف على الأقل.';ge.hidden=false;return}
+  if(pw!==$('pw2').value){ge.textContent='الكودين مش زي بعض.';ge.hidden=false;return}
+  try{await setup(pw,$('rem').checked);show()}catch(x){ge.textContent='حصلت مشكلة. جرب تاني.';ge.hidden=false}return}
+ ge.textContent='كلمة السر غلط.';if(await login(pw,$('rem').checked))show();else ge.hidden=false});
+gateMode();
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})});
+tryStored().then(function(ok){if(ok)show()});
+})();

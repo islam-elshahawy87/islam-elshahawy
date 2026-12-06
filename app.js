@@ -49,7 +49,7 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
  return h+'<p class="note">"—" معناها الرقم مش متاح من المصدر. مفيش أي رقم متقدّر.</p>'}
 var R={
 plat:platCards,
-home:function(){var c=counts(),pr=D.projects.filter(function(p){return p.total});
+home:function(){var c=counts(),pr=D.projects.filter(function(p){return p.total&&!p.arch});
  return '<h2>نظرة عامة</h2><div class="grid">'+stat(pr.length,'مشاريع')+stat(c.all,'مهام مسجّلة')+stat(c.open,'مفتوحة')+stat(c.done,'خلصت')+stat(D.followups.length,'مستنية ردك')+stat(D.stale.length,'من غير حركة 48 ساعة+')+'</div><p class="note">'+esc(D.source)+'</p>'
  +'<h2>المشاريع المفتوحة</h2>'+(pr.filter(function(p){return p.open}).sort(function(a,b){return b.open-a.open}).map(function(p){return '<div class="card"><div class="row"><span class="ttl">'+esc(p.name)+'</span><span class="badge b-open">'+p.open+' مفتوحة</span></div><div class="meta">آخر حركة: '+esc(p.last_label||'غير معروف')+'</div>'+tgBtn('بخصوص مشروع: '+p.name+' — ')+'</div>'}).join('')||empty('مفيش مشاريع مفتوحة'))},
 smart:function(){return '<h2>المهام الذكية</h2>'+(D.smart.length?D.smart.map(function(s){return '<div class="card'+(s.k==='wait'?' hi':'')+'"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge '+(s.k==='wait'?'b-wait':'b-stale')+'">'+(s.k==='wait'?'مستنية ردك':'واقفة')+'</span></div><div class="meta">'+esc(s.project)+' · '+esc(s.why)+'</div></div>'}).join(''):empty('مفيش مهام محتاجة تدخل دلوقتي'))},
@@ -88,7 +88,8 @@ function render(){if(D.empty){$('app').innerHTML='<div class="fade"><h2>مفيش
  $('nav').innerHTML=PAGES.map(function(p){return '<button data-p="'+p[0]+'" class="'+(p[0]===page?'on':'')+'"><i>'+p[1]+'</i>'+p[2]+'</button>'}).join('');
  if(page==='week')drawCard();window.scrollTo(0,0)}
 function stale(off){var s=$('stale');if(off&&!D.empty){s.hidden=false;s.textContent='النت مقطوع. دي بيانات قديمة من '+D.generated_label+', مش محدّثة.'}else s.hidden=true}
-function show(){loadPlat();$('gate').hidden=true;$('shell').hidden=false;$('stamp').textContent=D.empty?'مفيش بيانات':'آخر تحديث للبيانات '+D.generated_label;$('foot').textContent='Islam Elshahawy';render();check()}
+function normProj(){if(!D||!D.projects)return;D.projects.forEach(function(p){if(/غير مصنّف|مشاريع تانية/.test(p.name||'')){p.name='أرشيف المهام';p.arch=true}})}
+function show(){normProj();loadPlat();$('gate').hidden=true;$('shell').hidden=false;$('stamp').textContent=D.empty?'مفيش بيانات':'آخر تحديث للبيانات '+D.generated_label;$('foot').textContent='Islam Elshahawy';render();check()}
 function check(){if(!navigator.onLine){stale(true);return}
  fetch('manifest.webmanifest',{cache:'no-store'}).then(function(r){stale(!r.ok)}).catch(function(){stale(true)})}
 window.addEventListener('online',function(){check();loadPlat()});document.addEventListener('visibilitychange',function(){if(!document.hidden)loadPlat()});setInterval(function(){if(!document.hidden&&!$('shell').hidden)loadPlat()},600000);window.addEventListener('offline',check);

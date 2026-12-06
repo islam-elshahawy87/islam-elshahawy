@@ -37,8 +37,9 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
  var age=(Date.now()-Date.parse(PL.generated_at))/36e5,old=age>5;
  var h='<h2>المنصات</h2><p class="note">آخر تحديث: '+esc(PL.generated_label)+((PLERR||!navigator.onLine)?' · النت مقطوع أو الملف مش متاح، دي آخر نسخة محفوظة':'')+'</p>'+(old?'<div class="stale" style="margin:8px 0">آخر قراءة من '+Math.floor(age)+' ساعة. الأرقام ممكن تكون قديمة.</div>':'');
  ['youtube','instagram','tiktok','facebook'].forEach(function(k){var p=PL.platforms[k];if(!p)return;
-  h+='<div class="card"><div class="row"><span class="ttl">'+PN[k]+'</span>'+(p.status==='ok'?'<span class="badge b-done">اتقرا</span>':'<span class="badge">'+(p.status==='not_collected'?'مش بيتجمع':'فشل')+'</span>')+'</div>';
-  if(p.status!=='ok'){h+='<div class="meta">'+esc(p.note||'')+'</div></div>';return}
+  h+='<div class="card"><div class="row"><span class="ttl">'+PN[k]+'</span>'+(p.status==='ok'?'<span class="badge b-done">اتقرا</span>':(p.status==='partial'?'<span class="badge b-done">جزئي</span>':'<span class="badge">'+(p.status==='not_collected'?'لسه ما اتقراش':'فشلت القراءة')+'</span>'))+'</div>'
+  if(p.status==='failed'||p.status==='not_collected'){h+='<div class="meta">'+esc(p.note||'')+'</div></div>';return}
+  if(p.status==='partial'&&p.note)h+='<div class="meta" style="margin-top:8px">'+esc(p.note)+'</div>';
   var vs=p.videos||[],tv=vs.length?sumOf(vs,'views'):null,tc=vs.length?sumOf(vs,'comments'):null,tl=vs.length?sumOf(vs,'likes'):null;
   var likes=k==='tiktok'?p.likes_total:tl;
   h+='<div class="grid" style="margin-top:10px">'+(p.followers==null&&p.followers_display?stat(esc(p.followers_display),'متابعين (تقريبي)'):stat(nf(p.followers),'متابعين'))+stat(nf(tv),(vs.length?'مشاهدات (مجموع '+vs.length+' فيديو)':'مشاهدات'))+stat(nf(likes),k==='tiktok'?'لايكات الحساب':'لايكات')+stat(nf(tc),'كومنتات')+'</div>';

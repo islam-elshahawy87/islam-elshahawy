@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-07T19:00:25.880391+02:00",
- "generated_label": "07/12 19:00",
+ "generated_at": "2026-12-07T19:01:50.636913+02:00",
+ "generated_label": "07/12 19:01",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "07/12 19:00",
+   "read_at": "07/12 19:01",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -113,23 +113,31 @@
     "views": null,
     "likes": null,
     "comments": null,
-    "followers": null,
+    "followers": 0,
     "delta": {
      "views": 512,
-     "likes": 4
+     "likes": 4,
+     "followers": 0,
+     "net": 0,
+     "count": 0
     },
     "prev": {
      "views_30d": 0,
      "likes_30d": 0,
-     "comments_30d": 0
+     "comments_30d": 0,
+     "followers": 4,
+     "net": 3,
+     "count": 10
     },
-    "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم"
+    "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم",
+    "net": 0,
+    "count": 0
    },
    "note": "الأرقام من YouTube API: المشتركين وإجمالي المشاهدات من channels، ومشاهدات/لايكات/كومنتات كل فيديو من videos، وأرقام آخر 30 يوم من Analytics API."
   },
   "tiktok": {
    "status": "ok",
-   "read_at": "07/12 18:14",
+   "read_at": "07/12 19:01",
    "source": "api",
    "followers": 1,
    "likes_total": 36,
@@ -137,7 +145,7 @@
    "videos": [
     {
      "id": "7716274939958971654",
-     "views": 128,
+     "views": 130,
      "likes": 1,
      "comments": 0,
      "url": "https://www.tiktok.com/@islammagdy8216/video/7716274939958971654"
@@ -193,13 +201,31 @@
     }
    ],
    "trend": {
-    "prev": {},
-    "delta": {}
+    "prev": {
+     "views_30d": 1219,
+     "likes_30d": 36,
+     "followers": 1,
+     "count": 8,
+     "comments": 4
+    },
+    "delta": {
+     "views": 5,
+     "likes": 0,
+     "followers": 0,
+     "count": 0,
+     "comments": 0
+    },
+    "views": 0,
+    "likes": 0,
+    "followers": 0,
+    "count": 0,
+    "comments": 0,
+    "window": "مقارنة بالقراءة اللي قبلها"
    }
   },
   "instagram": {
    "status": "ok",
-   "read_at": "07/12 18:14",
+   "read_at": "07/12 19:01",
    "followers": 236,
    "source": "Instagram Graph API — عبر صفحة «ليه» (قراءة مباشرة)",
    "videos": [
@@ -286,10 +312,10 @@
     }
    ],
    "totals": {
-    "views_30d": 212,
+    "views_30d": 213,
     "likes_30d": 5,
     "comments_30d": 0,
-    "reach_30d": 201,
+    "reach_30d": 203,
     "accounts_engaged_30d": 4,
     "total_interactions_30d": 5,
     "saves_30d": 0,
@@ -299,12 +325,24 @@
     "lifetime_views": 904
    },
    "trend": {
-    "views": null,
-    "likes": null,
+    "views": 4,
+    "likes": 0,
     "comments": null,
-    "delta": {},
+    "delta": {
+     "views": 9,
+     "likes": 0,
+     "followers": 0,
+     "count": 0
+    },
     "window": "آخر 30 يوم",
-    "prev": {}
+    "prev": {
+     "views_30d": 204,
+     "likes_30d": 5,
+     "followers": 236,
+     "count": 9
+    },
+    "followers": 0,
+    "count": 0
    },
    "note": "الأرقام من Instagram Graph API: المتابعين وعدد الريلز من الحساب، والمشاهدات/اللايكات/الكومنتات/الوصول لآخر 30 يوم. صافي المتابعين مش متاح من الـAPI — بيتحسب من قراءاتنا اليومية."
   },
@@ -312,7 +350,7 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "07/12 19:00",
+   "read_at": "07/12 19:01",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
@@ -405,13 +443,23 @@
     "engagement": null,
     "followers": 0,
     "likes": null,
-    "comments": null,
+    "comments": 0,
     "delta": {
      "views": 3199,
      "followers": 4,
-     "engagement": 61
+     "engagement": 61,
+     "net": 0,
+     "count": 0,
+     "comments": 0
     },
-    "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم"
+    "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم",
+    "prev": {
+     "net": 4,
+     "count": 9,
+     "comments": 1
+    },
+    "net": 0,
+    "count": 0
    },
    "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels."
   }

@@ -24,6 +24,7 @@ header{padding:16px 16px 8px;position:sticky;top:0;background:#0a0c11;box-shadow
 .stale{margin:0 16px 8px;background:#3a2a12;border:1px solid #6b4b12;color:#fcd34d;border-radius:12px;padding:10px 12px;font-size:12.5px}
 main{padding:0 16px}
 .week .stat b{font-size:20px}
+.stat.wide{grid-column:1/-1}
 h2{font-size:17px;margin:18px 0 10px}
 h2:first-child{margin-top:6px}
 .note{color:var(--mut);font-size:12px;margin:6px 0 0}

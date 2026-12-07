@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207x';
+var AV='20261207y';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -263,7 +263,7 @@ function tRes(q){
   return '<div class="srow" data-edit="'+x[1]+':'+x[3]+'"><div class="st">'+esc(k.title)+'</div><div class="sp">'+esc(p.name)+(st?' · '+esc(st):'')+'</div></div>'}).join('');
  return '<div class="card"><div class="row"><span class="ttl">'+nf(tot)+' نتيجة</span>'+(tot>out.length?'<span class="badge">أول '+nf(out.length)+'</span>':'')+'</div>'+rows+'</div>';
 }
-function sBox(){return '<div class="sbox"><input id="tq" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على مهمة أو مشروع…" value="'+esc(TQ)+'">'+(TQ?'<button class="tgb" data-tqclr="1">مسح</button>':'')+'</div>'}
+function sBox(){return '<div class="sbox"><input id="tq" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على مهمة أو مشروع…" value="'+esc(TQ)+'"><button class="tgb" data-tqclr="1"'+(TQ?'':' hidden')+'>مسح</button></div>'}
 var R={
 plat:platCards,
 backup:function(){var np=0,nt=0;if(D&&D.projects){np=D.projects.length;D.projects.forEach(function(p){nt+=p.tasks.length})}
@@ -348,7 +348,8 @@ document.addEventListener('change',function(e){if(e.target&&e.target.id==='bkimp
 document.addEventListener('input',function(e){if(!e.target||e.target.id!=='tq')return;
  TQ=e.target.value.trim();
  var c=document.getElementById('tres');if(c)c.innerHTML=tRes(TQ);
- var w=document.getElementById('pwrap');if(w)w.hidden=!!TQ;});
+ var w=document.getElementById('pwrap');if(w)w.hidden=!!TQ;
+ var b=document.querySelector('[data-tqclr]');if(b)b.hidden=!TQ;});
 document.addEventListener('click',function(e){if(!e.target.closest)return;
  if(e.target.closest('[data-tqclr]')){TQ='';render();var i=document.getElementById('tq');if(i)i.focus();return}});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){page=b.dataset.p;render();return}var v=e.target.closest('[data-v]');if(v){view=v.dataset.v;render()}});

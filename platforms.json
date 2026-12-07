@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-07T13:16:19.975188+02:00",
- "generated_label": "07/12 13:16",
+ "generated_at": "2026-12-07T13:17:22.381834+02:00",
+ "generated_label": "07/12 13:17",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "07/12 13:16",
+   "read_at": "07/12 13:17",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -129,7 +129,7 @@
   },
   "tiktok": {
    "status": "ok",
-   "read_at": "07/12 13:02",
+   "read_at": "07/12 13:17",
    "source": "api",
    "followers": 1,
    "likes_total": 36,
@@ -137,7 +137,7 @@
    "videos": [
     {
      "id": "7716274939958971654",
-     "views": 125,
+     "views": 126,
      "likes": 1,
      "comments": 0,
      "url": "https://www.tiktok.com/@islammagdy8216/video/7716274939958971654"
@@ -199,7 +199,7 @@
   },
   "instagram": {
    "status": "ok",
-   "read_at": "07/12 13:02",
+   "read_at": "07/12 13:17",
    "followers": 236,
    "source": "Instagram Graph API — عبر صفحة «ليه» (قراءة مباشرة)",
    "videos": [
@@ -216,7 +216,7 @@
      "id": "Dgnm8xOE93b",
      "title": "بتشتري حاجة وبعدين تتركن؟ السبب مش إنك مبذر.",
      "published": "06/12 21:30",
-     "views": 59,
+     "views": 60,
      "likes": 2,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgnm8xOE93b/"
@@ -296,7 +296,7 @@
     "shares_30d": 0,
     "media_count": 9,
     "net_followers_30d": null,
-    "lifetime_views": 895
+    "lifetime_views": 896
    },
    "trend": {
     "views": null,
@@ -312,7 +312,7 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "07/12 13:16",
+   "read_at": "07/12 13:17",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
@@ -411,7 +411,8 @@
      "followers": 4,
      "engagement": 61
     },
-    "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم"
+    "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم",
+    "prev": {}
    },
    "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels."
   }

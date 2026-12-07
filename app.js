@@ -32,7 +32,7 @@ function stat(n,l){return '<div class="stat"><b>'+n+'</b><span>'+esc(l)+'</span>
 function badge(s){return s==='open'?'<span class="badge b-open">مفتوحة</span>':s==='completed'?'<span class="badge b-done">خلصت</span>':'<span class="badge">ملغية</span>'}
 var PL=null,PLERR=false;
 try{PL=JSON.parse(localStorage.getItem('amrplat'))}catch(e){}
-function loadPlat(){return fetch('platforms.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){PL=j;PLERR=false;try{localStorage.setItem('amrplat',JSON.stringify(j))}catch(e){}}).catch(function(){PLERR=true}).then(function(){if(!$('shell').hidden&&(page==='plat'||D.empty))render()})}
+function loadPlat(){return fetch('platforms.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){PL=j;PLERR=false;try{localStorage.setItem('amrplat',JSON.stringify(j))}catch(e){}}).catch(function(){PLERR=true}).then(function(){if(!$('shell').hidden&&(page==='plat'||D.empty))render()})}
 function nf(v){return v==null?'—':Number(v).toLocaleString('en-US')}
 function sumOf(vs,k){var t=0;for(var i=0;i<vs.length;i++){if(vs[i][k]==null)return null;t+=vs[i][k]}return t}
 var PN={youtube:'يوتيوب',instagram:'انستجرام',tiktok:'تيك توك',facebook:'فيسبوك'};
@@ -89,7 +89,11 @@ function render(){if(D.empty){$('app').innerHTML='<div class="fade"><h2>مفيش
  if(page==='week')drawCard();window.scrollTo(0,0)}
 function stale(off){var s=$('stale');if(off&&!D.empty){s.hidden=false;s.textContent='النت مقطوع. دي بيانات قديمة من '+D.generated_label+', مش محدّثة.'}else s.hidden=true}
 function normProj(){if(!D||!D.projects)return;D.projects.forEach(function(p){if(/غير مصنّف|مشاريع تانية/.test(p.name||'')){p.name='أرشيف المهام';p.arch=true}})}
-function show(){normProj();loadPlat();$('gate').hidden=true;$('shell').hidden=false;$('stamp').textContent=D.empty?'مفيش بيانات':'آخر تحديث للبيانات '+D.generated_label;$('foot').textContent='Islam Elshahawy';render();check()}
+function refreshNow(){var b=$('rf');if(!b||b.disabled)return;b.disabled=true;var t=b.textContent;b.textContent='بيحدّث…';
+ loadPlat().then(function(){render();b.textContent=t;b.disabled=false;var s=$('stamp');
+  if(PL)s.textContent='الأرقام: '+PL.generated_label+(D.empty?'':' · البيانات: '+D.generated_label);
+  if(PLERR&&!navigator.onLine)s.textContent='النت مقطوع — دي آخر نسخة محفوظة';})}
+function show(){normProj();loadPlat();$('gate').hidden=true;$('shell').hidden=false;$('stamp').textContent=D.empty?'مفيش بيانات':'آخر تحديث للبيانات '+D.generated_label;$('foot').textContent='Islam Elshahawy';render();check();var rb=$('rf');if(rb)rb.addEventListener('click',refreshNow)}
 function check(){if(!navigator.onLine){stale(true);return}
  fetch('manifest.webmanifest',{cache:'no-store'}).then(function(r){stale(!r.ok)}).catch(function(){stale(true)})}
 window.addEventListener('online',function(){check();loadPlat()});document.addEventListener('visibilitychange',function(){if(!document.hidden)loadPlat()});setInterval(function(){if(!document.hidden&&!$('shell').hidden)loadPlat()},600000);window.addEventListener('offline',check);

@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-07T19:56:38.746930+02:00",
- "generated_label": "07/12 19:56",
+ "generated_at": "2026-12-07T20:12:14.942971+02:00",
+ "generated_label": "07/12 20:12",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "07/12 19:56",
+   "read_at": "07/12 20:12",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -137,7 +137,7 @@
   },
   "tiktok": {
    "status": "ok",
-   "read_at": "07/12 19:19",
+   "read_at": "07/12 20:12",
    "source": "screen read (tiktok.com profile)",
    "followers": 1,
    "likes_total": 36,
@@ -222,12 +222,12 @@
     "comments": 0,
     "window": "مقارنة بالقراءة اللي قبلها"
    },
-   "videos_read_at": "07/12 19:01",
-   "note": "أرقام البروفايل (المتابعين واللايكات وعدد الفيديوهات) من قراءة شاشة بروفايل تيك توك. مشاهدات/لايكات/كومنتات الفيديوهات من آخر قراءة API في 07/12 19:01."
+   "videos_read_at": "07/12 19:19",
+   "note": "أرقام البروفايل (المتابعين واللايكات وعدد الفيديوهات) من قراءة شاشة بروفايل تيك توك. مشاهدات/لايكات/كومنتات الفيديوهات من آخر قراءة API في 07/12 19:19."
   },
   "instagram": {
    "status": "ok",
-   "read_at": "07/12 19:19",
+   "read_at": "07/12 20:12",
    "followers": 236,
    "source": "Instagram Graph API — عبر صفحة «ليه» (قراءة مباشرة)",
    "videos": [
@@ -244,7 +244,7 @@
      "id": "Dgnm8xOE93b",
      "title": "بتشتري حاجة وبعدين تتركن؟ السبب مش إنك مبذر.",
      "published": "06/12 21:30",
-     "views": 63,
+     "views": 64,
      "likes": 2,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgnm8xOE93b/"
@@ -314,17 +314,17 @@
     }
    ],
    "totals": {
-    "views_30d": 213,
+    "views_30d": 214,
     "likes_30d": 5,
     "comments_30d": 0,
-    "reach_30d": 203,
+    "reach_30d": 204,
     "accounts_engaged_30d": 4,
     "total_interactions_30d": 5,
     "saves_30d": 0,
     "shares_30d": 0,
     "media_count": 9,
     "net_followers_30d": null,
-    "lifetime_views": 904
+    "lifetime_views": 905
    },
    "trend": {
     "views": 4,
@@ -352,7 +352,7 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "07/12 19:56",
+   "read_at": "07/12 20:12",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {

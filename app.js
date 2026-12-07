@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207n';
+var AV='20261207o';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -165,15 +165,19 @@ function render(){if(D.empty){$('app').innerHTML='<div class="fade"><h2>مفيش
  if(page==='week')drawCard();window.scrollTo(0,0)}
 function stale(off){var s=$('stale');if(off&&!D.empty){s.hidden=false;s.textContent='النت مقطوع. دي بيانات قديمة من '+D.generated_label+', مش محدّثة.'}else s.hidden=true}
 function normProj(){if(!D||!D.projects)return;D.projects.forEach(function(p){if(/غير مصنّف|مشاريع تانية/.test(p.name||'')){p.name='أرشيف المهام';p.arch=true}})}
+function rfMsg(t,ok){var m=$('rfmsg');if(!m)return;m.hidden=false;m.className='rfmsg'+(ok?' ok':'');m.textContent=t;clearTimeout(rfMsg.t);rfMsg.t=setTimeout(function(){m.hidden=true},8000)}
 function refreshNow(){var b=$('rf');if(!b||b.disabled)return;b.disabled=true;var t=b.textContent;b.textContent='بيحدّث…';
+ var prev=PL?PL.generated_at:null,plab=PL?PL.generated_label:null;
  try{navigator.serviceWorker.getRegistration().then(function(r){if(r){try{r.update()}catch(e){}if(r.waiting)r.waiting.postMessage('skip')}}).catch(function(){})}catch(e){}
  loadPlat().then(function(){render();b.textContent=t;b.disabled=false;var s=$('stamp');
-  if(PL)s.textContent='الأرقام: '+PL.generated_label+(D.empty?'':' · البيانات: '+D.generated_label);
-  if(PLERR&&!navigator.onLine)s.textContent='النت مقطوع — دي آخر نسخة محفوظة';})}
+  if(PLERR){s.textContent='مقدرتش أحدّث — دي آخر نسخة محفوظة';rfMsg('مقدرتش أجيب أرقام جديدة. اللي على الشاشة من '+(plab||'—')+'.');return}
+  s.textContent='آخر تحديث للبيانات '+(PL.generated_label||'—');
+  if(prev&&PL.generated_at===prev){rfMsg('مفيش قراءة أحدث — آخر قراءة '+(PL.generated_label||'—')+'. فيسبوك ويوتيوب كل ١٥ دقيقة، وتيك توك وإنستجرام كل ساعة.')}
+  else{rfMsg('اتحدّث — آخر قراءة '+(PL.generated_label||'—'),1)}})}
 function show(){normProj();loadPlat();$('gate').hidden=true;$('shell').hidden=false;$('stamp').textContent=D.empty?'مفيش بيانات':'آخر تحديث للبيانات '+D.generated_label;$('foot').textContent='Islam Elshahawy';render();check()}
 function check(){if(!navigator.onLine){stale(true);return}
  fetch('manifest.webmanifest',{cache:'no-store'}).then(function(r){stale(!r.ok)}).catch(function(){stale(true)})}
-window.addEventListener('online',function(){check();loadPlat()});document.addEventListener('visibilitychange',function(){if(!document.hidden)loadPlat()});setInterval(function(){if(!document.hidden&&!$('shell').hidden)loadPlat()},600000);window.addEventListener('offline',check);
+window.addEventListener('online',function(){check();loadPlat()});document.addEventListener('visibilitychange',function(){if(!document.hidden)loadPlat()});setInterval(function(){if(!document.hidden&&!$('shell').hidden)loadPlat()},300000);window.addEventListener('offline',check);
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='rf')refreshNow()});
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[data-web]'):null;if(!a)return;var w=a.getAttribute('data-web');setTimeout(function(){if(!document.hidden)window.open(w,'_blank')},1200)});
 document.addEventListener('change',function(e){if(e.target.id==='imp'&&e.target.files[0])doImport(e.target.files[0])});

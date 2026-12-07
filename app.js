@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207j';
+var AV='20261207k';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -119,22 +119,26 @@ proj:function(){var pr=D.projects.filter(function(p){return p.total});
 follow:function(){return '<h2>المتابعات</h2><p class="note">مهام مفتوحة شغّالة عندك إنت.</p>'+(D.followups.length?D.followups.map(function(s){return '<div class="card hi"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge b-wait">'+esc(s.age)+'</span></div><div class="meta">'+esc(s.project)+'</div></div>'}).join(''):empty('مفيش متابعات'))},
 ideas:function(){return '<h2>الأفكار</h2>'+(D.ideas.length?D.ideas.map(function(s){return '<div class="card"><div class="row"><span class="ttl">'+esc(s.title)+'</span>'+badge(s.status)+'</div>'+(s.note?'<div class="meta">'+esc(s.note)+'</div>':'')+'</div>'}).join(''):empty('مفيش أفكار مسجّلة'))},
 log:function(){return '<h2>سجل النشاط</h2><p class="note">آخر '+D.activity.length+' حركة خلال 14 يوم.</p>'+(D.activity.length?'<div class="tl">'+D.activity.map(function(a){return '<div class="ev"><div class="t">'+esc(a.at_h)+' · '+esc(a.project)+'</div><div class="x">'+esc(a.text)+'</div></div>'}).join('')+'</div>':empty('مفيش نشاط'))},
-week:function(){var w=D.week;return '<h2>الأسبوع: آخر 7 أيام</h2><div class="grid">'+stat(w.closed,'مهام اتقفلت')+stat(w.moves,'حركات اتسجلت')+'</div>'
- +'<div class="card"><div class="meta">أعلى مشروع مفتوح</div><div class="ttl">'+esc(w.top_open.name)+'</div><div class="meta">'+w.top_open.n+' مفتوحة (الرقم شامل شغل قديم)</div></div>'
- +'<div class="card"><div class="meta">أكتر مشروع اتحرك</div><div class="ttl">'+esc(w.top_move.name)+'</div><div class="meta">'+w.top_move.n+' حركة</div></div>'
- +'<h2>كارت الأسبوع</h2><canvas id="cv" width="1080" height="1350"></canvas><a class="btn" id="dl" download="islam-elshahawy-week.png">تحميل الكارت</a><h2>تحديث البيانات</h2>'+importBox()},
+week:function(){var w=D.week||{};var to=w.top_open||null,tm=w.top_move||null;
+ var dash='—';
+ function nn(v){return (v==null||isNaN(v))?dash:nf(v)}
+ return '<div class="week"><h2>الأسبوع: آخر 7 أيام</h2><div class="grid">'+stat(nn(w.closed),'مهام اتقفلت')+stat(nn(w.moves),'حركات اتسجلت')+'</div>'
+ +'<div class="card"><div class="meta">أعلى مشروع مفتوح</div><div class="ttl">'+(to&&to.name?esc(to.name):dash)+'</div><div class="meta">'+nn(to?to.n:null)+' مفتوحة (الرقم شامل شغل قديم)</div></div>'
+ +'<div class="card"><div class="meta">أكتر مشروع اتحرك</div><div class="ttl">'+(tm&&tm.name?esc(tm.name):dash)+'</div><div class="meta">'+nn(tm?tm.n:null)+' حركات</div></div>'
+ +'<h2>كارت الأسبوع</h2><canvas id="cv" width="1080" height="1350"></canvas><a class="btn" id="dl" download="islam-elshahawy-week.png">تحميل الكارت (1080×1350)</a><h2>تحديث البيانات</h2>'+importBox()+'</div>'},
 };
-function drawCard(){var cv=$('cv');if(!cv)return;var x=cv.getContext('2d'),w=D.week,c=counts();
+function drawCard(){var cv=$('cv');if(!cv)return;var x=cv.getContext('2d'),w=D.week||{},c=counts();
+ var to=w.top_open||{},tm=w.top_move||{};
  x.fillStyle='#0a0c11';x.fillRect(0,0,1080,1350);x.direction='rtl';x.textAlign='right';
  x.fillStyle='#12161f';x.fillRect(900,70,110,110);x.fillStyle='#b9a7ff';x.font='italic 800 80px sans-serif';x.textAlign='center';x.fillText('I',955,150);
  x.textAlign='right';x.fillStyle='#e9eaf2';x.font='700 54px sans-serif';x.fillText('حصيلة الأسبوع',860,130);
- x.fillStyle='#8b90a3';x.font='30px sans-serif';x.fillText('آخر 7 أيام · من '+w.start+' لحد '+D.generated_label.slice(0,5),860,175);
+ x.fillStyle='#8b90a3';x.font='30px sans-serif';x.fillText('آخر 7 أيام · من '+(w.start||'—')+' لحد '+(D.generated_label||'').slice(0,5),860,175);
  function box(i,n,l,sub){var xx=1010-(i%2)*500,y=260+Math.floor(i/2)*270;x.fillStyle='#141821';x.fillRect(xx-460,y,460,240);
   x.fillStyle='#b9a7ff';x.font='700 110px sans-serif';x.fillText(String(n),xx-30,y+130);x.fillStyle='#e9eaf2';x.font='34px sans-serif';x.fillText(l,xx-30,y+185);
   if(sub){x.fillStyle='#8b90a3';x.font='24px sans-serif';x.fillText(sub,xx-30,y+222)}}
- box(0,w.closed,'مهام اتقفلت');box(1,w.moves,'حركات اتسجلت');box(2,c.open,'مفتوحة دلوقتي','الرقم شامل شغل قديم');box(3,D.followups.length,'مستنية ردك');
- x.fillStyle='#8b90a3';x.font='30px sans-serif';x.fillText('أعلى مشروع مفتوح',1010,860);x.fillStyle='#e9eaf2';x.font='700 44px sans-serif';x.fillText(w.top_open.name+' ('+w.top_open.n+')',1010,915);
- x.fillStyle='#8b90a3';x.font='30px sans-serif';x.fillText('أكتر مشروع اتحرك',1010,1000);x.fillStyle='#e9eaf2';x.font='700 44px sans-serif';x.fillText(w.top_move.name+' ('+w.top_move.n+' حركة)',1010,1055);
+ box(0,w.closed==null?'—':w.closed,'مهام اتقفلت');box(1,w.moves==null?'—':w.moves,'حركات اتسجلت');box(2,c.open,'مفتوحة دلوقتي','الرقم شامل شغل قديم');box(3,D.followups.length,'مستنية ردك');
+ x.fillStyle='#8b90a3';x.font='30px sans-serif';x.fillText('أعلى مشروع مفتوح',1010,860);x.fillStyle='#e9eaf2';x.font='700 44px sans-serif';x.fillText((to.name||'—')+' ('+(to.n==null?'—':to.n)+')',1010,915);
+ x.fillStyle='#8b90a3';x.font='30px sans-serif';x.fillText('أكتر مشروع اتحرك',1010,1000);x.fillStyle='#e9eaf2';x.font='700 44px sans-serif';x.fillText((tm.name||'—')+' ('+(tm.n==null?'—':tm.n)+' حركات)',1010,1055);
  x.fillStyle='#5d6274';x.font='24px sans-serif';x.textAlign='center';x.fillText('Islam Elshahawy · محسوب من سجل المهام ' + D.generated_label,540,1290);
  $('dl').href=cv.toDataURL('image/png')}
 function render(){if(D.empty){$('app').innerHTML='<div class="fade"><h2>مفيش بيانات</h2>'+empty('مفيش بيانات — حمّل ملفك')+importBox()+platCards()+'</div>';$('nav').innerHTML='';return}

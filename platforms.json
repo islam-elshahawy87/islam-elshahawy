@@ -410,7 +410,8 @@
      "views": 3195,
      "followers": 4
     },
-    "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم"
+    "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم",
+    "prev": {}
    },
    "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels."
   }

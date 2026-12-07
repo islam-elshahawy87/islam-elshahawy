@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207r';
+var AV='20261207s';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -98,7 +98,7 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
   function mt(pk,prevk){if(T[pk]==null&&DL[pk]==null)return null;return {pct:T[pk],delta:DL[pk],prev:PR[prevk]}}
   var W30='آخر 30 يوم',WT='إجمالي',WN='دلوقتي',NAW='مش متاح',DASH='—',g='';
   var cnt=(tt.video_count!=null)?tt.video_count:(vs.length||null);
-  function folCard(){return (p.followers==null&&p.followers_display)?stat(esc(p.followers_display),'متابعين (تقريبي)',null,WN):stat(nf(p.followers),'متابعين',null,WN)}
+  function folCard(){return (p.followers==null&&p.followers_display)?stat(esc(p.followers_display),'متابعين (تقريبي)',mt('followers','followers'),WN):stat(nf(p.followers),'متابعين',mt('followers','followers'),WN)}
   function cmtCard(v,lbl,win){return '<div class="stat"><span class="lb">'+esc(lbl)+': '+(v==null?DASH:nf(v))+'</span><span class="win">'+esc(win)+'</span></div>'}
   if(k==='youtube'){g=stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)+folCard()
    +stat(nf(tt.likes_30d),'لايكات',mt('likes','likes_30d'),W30)

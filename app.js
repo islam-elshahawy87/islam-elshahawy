@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207e';
+var AV='20261207f';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -32,6 +32,32 @@ function counts(){var t={open:0,done:0,canc:0,all:0};D.projects.forEach(function
 function empty(m){return '<div class="empty">'+esc(m)+'</div>'}
 function stat(n,l){return '<div class="stat"><b>'+n+'</b><span>'+esc(l)+'</span></div>'}
 function badge(s){return s==='open'?'<span class="badge b-open">مفتوحة</span>':s==='completed'?'<span class="badge b-done">خلصت</span>':'<span class="badge">ملغية</span>'}
+function saveLocal(){if(!KEY)return;seal(D).catch(function(){})}
+function reCount(){D.projects.forEach(function(p){var o=0,d=0,c=0;p.tasks.forEach(function(k){if(k.status==='open')o++;else if(k.status==='completed')d++;else c++});p.total=p.tasks.length;p.open=o;p.done=d;p.canceled=c})}
+function sheet(pi,ti){var p=D.projects[pi],t=ti>-1?p.tasks[ti]:null;
+ var inp='width:100%;padding:10px;border-radius:10px;border:1px solid #2a2a35;background:#0e0e12;color:inherit;margin-bottom:8px';
+ var h='<div style="position:fixed;inset:0;background:#0009;z-index:99;display:flex;align-items:flex-end"><div id="shBox" style="background:#14141b;border:1px solid #2a2a35;border-radius:16px 16px 0 0;padding:16px;width:100%;max-width:520px;margin:0 auto">'
+ +'<div class="ttl" style="margin-bottom:10px">'+(t?'تعديل مهمة':'مهمة جديدة')+'</div>'
+ +'<input id="shT" placeholder="اسم المهمة" value="'+esc(t?t.title:'')+'" style="'+inp+'">'
+ +'<select id="shP" style="'+inp+'">'+D.projects.map(function(x,i){return '<option value="'+i+'"'+(i===pi?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>'
+ +'<select id="shS" style="'+inp+'">'
+ +'<option value="open"'+(t&&t.status==='open'?' selected':'')+'>شغال</option>'
+ +'<option value="paused"'+(t&&t.status==='paused'?' selected':'')+'>متوقف</option>'
+ +'<option value="completed"'+(t&&t.status==='completed'?' selected':'')+'>خلص</option></select>'
+ +'<div style="display:flex;gap:8px"><button id="shOk" class="tgb" style="flex:1;padding:12px">حفظ</button>'
+ +(t?'<button id="shDel" class="tgb" style="padding:12px;color:#ff8a8a">حذف</button>':'')
+ +'<button id="shNo" class="tgb" style="padding:12px">إلغاء</button></div></div></div>';
+ var d=document.createElement('div');d.innerHTML=h;document.body.appendChild(d);
+ d.querySelector('#shNo').onclick=function(){d.remove()};
+ d.querySelector('#shOk').onclick=function(){var title=d.querySelector('#shT').value.trim();if(!title){d.querySelector('#shT').focus();return}
+  var np=+d.querySelector('#shP').value,st=d.querySelector('#shS').value;
+  if(t){if(np!==pi){D.projects[pi].tasks.splice(ti,1);t.title=title;t.status=st;D.projects[np].tasks.push(t)}else{t.title=title;t.status=st}}
+  else{D.projects[np].tasks.push({id:'local-'+Date.now(),title:title,status:st,owner:'user',age:''})}
+  reCount();saveLocal();d.remove();render()};
+ var dl=d.querySelector('#shDel');if(dl)dl.onclick=function(){D.projects[pi].tasks.splice(ti,1);reCount();saveLocal();d.remove();render()}}
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+ var a=e.target.closest('[data-add]');if(a){e.preventDefault();sheet(+a.getAttribute('data-add'),-1);return}
+ var b=e.target.closest('[data-edit]');if(b){e.preventDefault();var q=b.getAttribute('data-edit').split(':');sheet(+q[0],+q[1])}});
 var PL=null,PLERR=false;
 try{PL=JSON.parse(localStorage.getItem('amrplat'))}catch(e){}
 function loadPlat(){return fetch('platforms.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){PL=j;PLERR=false;try{localStorage.setItem('amrplat',JSON.stringify(j))}catch(e){}}).catch(function(){PLERR=true}).then(function(){if(!$('shell').hidden&&(page==='plat'||D.empty))render()})}
@@ -67,9 +93,10 @@ proj:function(){var pr=D.projects.filter(function(p){return p.total});
  if(view==='kan'){var cols=[['open','مفتوحة'],['completed','خلصت']];
   return h+'<div class="kan">'+cols.map(function(c){var items=[];pr.forEach(function(p){p.tasks.forEach(function(k){if(k.status===c[0])items.push([p,k])})});
    return '<div><h3>'+c[1]+' ('+items.length+')</h3>'+(items.slice(0,25).map(function(x){return '<div class="k">'+esc(x[1].title)+'<div class="meta">'+esc(x[0].name)+'</div></div>'}).join('')||empty('فاضي'))+(items.length>25?'<p class="note">و'+(items.length-25)+' كمان</p>':'')+'</div>'}).join('')+'</div>'}
- return h+pr.map(function(p){var pct=p.total?Math.round(p.done/p.total*100):0;
+ return h+pr.map(function(p){var pi=D.projects.indexOf(p);var pct=p.total?Math.round(p.done/p.total*100):0;
   return '<div class="card"><details><summary><div class="row"><span class="ttl">'+esc(p.name)+'</span><span class="badge">'+p.total+' مهمة</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="meta">'+p.open+' مفتوحة · '+p.done+' خلصت'+(p.canceled?' · '+p.canceled+' ملغية':'')+' · آخر حركة '+esc(p.last_label||'؟')+'</div>'+tgBtn('بخصوص مشروع: '+p.name+' — ')+'</summary>'
-  +p.tasks.map(function(k){return '<div class="task '+(k.status==='completed'?'done':k.status==='open'?'':'canc')+'"><span class="dot"></span><span>'+esc(k.title)+'</span><span class="age">'+(k.status==='open'?esc(k.age):'')+'</span>'+tgBtn('بخصوص مهمة: '+k.title+' — ')+'</div>'}).join('')+'</details></div>'}).join('')},
+  +p.tasks.map(function(k,ki){return '<div class="task '+(k.status==='completed'?'done':k.status==='open'?'':'canc')+'" data-edit="'+pi+':'+ki+'" style="cursor:pointer"><span class="dot"></span><span style="flex:1">'+esc(k.title)+'</span><span class="age">'+(k.status==='open'?esc(k.age):k.status==='paused'?'متوقفة':k.status==='completed'?'خلصت':'')+'</span></div>'}).join('')
+  +'<div style="padding:8px 0"><button class="tgb" data-add="'+pi+'" style="padding:8px 14px">+ مهمة</button></div></details></div>'}).join('')},
 follow:function(){return '<h2>المتابعات</h2><p class="note">مهام مفتوحة شغّالة عندك إنت.</p>'+(D.followups.length?D.followups.map(function(s){return '<div class="card hi"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge b-wait">'+esc(s.age)+'</span></div><div class="meta">'+esc(s.project)+'</div></div>'}).join(''):empty('مفيش متابعات'))},
 ideas:function(){return '<h2>الأفكار</h2>'+(D.ideas.length?D.ideas.map(function(s){return '<div class="card"><div class="row"><span class="ttl">'+esc(s.title)+'</span>'+badge(s.status)+'</div>'+(s.note?'<div class="meta">'+esc(s.note)+'</div>':'')+'</div>'}).join(''):empty('مفيش أفكار مسجّلة'))},
 log:function(){return '<h2>سجل النشاط</h2><p class="note">آخر '+D.activity.length+' حركة خلال 14 يوم.</p>'+(D.activity.length?'<div class="tl">'+D.activity.map(function(a){return '<div class="ev"><div class="t">'+esc(a.at_h)+' · '+esc(a.project)+'</div><div class="x">'+esc(a.text)+'</div></div>'}).join('')+'</div>':empty('مفيش نشاط'))},

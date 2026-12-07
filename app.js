@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207q';
+var AV='20261207r';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -42,11 +42,11 @@ function importBox(){return '<div class="card"><div class="ttl">حمّل ملف 
 var PAGES=[['home','◎','نظرة عامة'],['plat','▣','المنصات'],['smart','✓','مهام'],['forget','!','ممكن تنساها'],['proj','▦','مشاريع'],['follow','↺','متابعات'],['ideas','✦','أفكار'],['log','≡','النشاط'],['week','▤','الأسبوع']];
 function counts(){var t={open:0,done:0,canc:0,all:0};D.projects.forEach(function(p){p.tasks.forEach(function(k){t.all++;if(k.status==='open')t.open++;else if(k.status==='completed')t.done++;else t.canc++})});return t}
 function empty(m){return '<div class="empty">'+esc(m)+'</div>'}
-function trBadge(tr){if(!tr)return '';var p=tr.pct,d=tr.delta,t='';
+function trBadge(tr){var DASHM='<span style="font-size:11px;font-weight:600;margin-top:3px;display:block;color:var(--mut);opacity:.65">\u2014</span>';if(!tr)return DASHM;var p=tr.pct,d=tr.delta,t='';
  if(p!=null&&Math.abs(p)>=1&&Math.abs(p)<=999){t=(p>0?'\u25b2 +':'\u25bc ')+p+'%'}
  else if(d!=null&&d!==0){t=(d>0?'\u25b2 +':'\u25bc -')+nf(Math.abs(d))+(tr.prev!=null?' من '+nf(tr.prev):'')}
  else if(p===0){t='= 0%'}
- if(!t)return '';var up=t.charAt(0)==='\u25b2';
+ if(!t)return DASHM;var up=t.charAt(0)==='\u25b2';
  return '<span style="font-size:11px;font-weight:600;margin-top:3px;display:block;color:'+(up?'#7ee2a8':'#ff9b9b')+'">'+t+'</span>'}
 function stat(n,l,tr,win){return '<div class="stat"><b>'+n+'</b><span>'+esc(l)+'</span>'+(win?'<span class="win">'+esc(win)+'</span>':'')+trBadge(tr)+'</div>'}
 function badge(s){return s==='open'?'<span class="badge b-open">مفتوحة</span>':s==='completed'?'<span class="badge b-done">خلصت</span>':'<span class="badge">ملغية</span>'}
@@ -91,6 +91,7 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
  ['youtube','instagram','tiktok','facebook'].forEach(function(k){var p=PL.platforms[k];if(!p)return;
   h+='<div class="card"><div class="row"><span class="ttl">'+PN[k]+'</span>'+(p.status==='ok'?'<span class="badge b-done">اتقرا</span>':(p.status==='partial'?'<span class="badge b-done">جزئي</span>':'<span class="badge">'+(p.status==='not_collected'?'لسه ما اتقراش':'فشلت القراءة')+'</span>'))+'</div>'
   +'<div class="meta">آخر قراءة: '+esc(p.read_at||'—')+'</div>'
+  +'<div class="meta" style="opacity:.6">السهم جنب الرقم مقارنة بالقراءة اللي قبلها — «—» معناها مفيش قراءة قديمة للمقارنة لسه.</div>'
   if(p.status==='failed'||p.status==='not_collected'){h+='<div class="meta">'+esc(p.note||'')+'</div></div>';return}
   var vs=p.videos||[],tt=p.totals||{};
   var T=p.trend||{},PR=T.prev||{},DL=T.delta||{};
@@ -114,8 +115,8 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
    +stat(DASH,'صافي المتابعين',null,NAW)
    +stat(cnt==null?DASH:nf(cnt),'ريلز',null,WT)
    +cmtCard(tt.comments_30d,'كومنتات',W30);}
-  else{var tv2=vs.length?sumOf(vs,'views'):null;var lk=k==='tiktok'?p.likes_total:(vs.length?sumOf(vs,'likes'):null);g=stat(nf(tv2),'مشاهدات'+(vs.length?' ('+vs.length+' فيديو)':''),null,WT)+folCard()
-   +stat(nf(lk),k==='tiktok'?'لايكات الحساب':'لايكات',null,WT)
+  else{var tv2=vs.length?sumOf(vs,'views'):null;var lk=k==='tiktok'?p.likes_total:(vs.length?sumOf(vs,'likes'):null);g=stat(nf(tv2),'مشاهدات'+(vs.length?' ('+vs.length+' فيديو)':''),mt('views','views_30d'),WT)+folCard()
+   +stat(nf(lk),k==='tiktok'?'لايكات الحساب':'لايكات',mt('likes','likes_30d'),WT)
    +stat(DASH,'صافي المتابعين',null,NAW)
    +stat(cnt==null?DASH:nf(cnt),k==='instagram'?'ريلز':'فيديو',null,WT)
    +cmtCard(null,'كومنتات',NAW);}

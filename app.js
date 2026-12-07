@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207k';
+var AV='20261207l';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -10,8 +10,20 @@ var D=null,page='home',view='cards';
 function b64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var LS='amrlocal',MODE='login',KEY=null,SALT=null,IT=200000;
-async function kdf(pw,salt,it){var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var WK=null;
+function kdfWorker(){try{if(WK)return WK===true?false:WK;
+ var src="self.onmessage=async function(e){var d=e.data;try{var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(d.pw),'PBKDF2',false,['deriveKey']);var k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(d.salt),iterations:d.it,hash:'SHA-256'},m,{name:'AES-GCM',length:256},true,['encrypt','decrypt']);var raw=await crypto.subtle.exportKey('raw',k);self.postMessage({ok:1,raw:Array.from(new Uint8Array(raw))})}catch(err){self.postMessage({ok:0,err:String(err)})}}";
+ var w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+ w.onerror=function(){WK=true};WK=w;return w}catch(e){WK=true;return false}}
+async function kdfMain(pw,salt,it){var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:it,hash:'SHA-256'},m,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])}
+async function kdf(pw,salt,it){var w=kdfWorker();if(!w)return kdfMain(pw,salt,it);
+ var wp=new Promise(function(res,rej){var done=false;
+  w.onmessage=function(ev){if(done)return;done=true;var d=ev.data;if(d&&d.ok){crypto.subtle.importKey('raw',new Uint8Array(d.raw),'AES-GCM',true,['encrypt','decrypt']).then(res,rej)}else{rej(new Error('kdf-worker'))}};
+  try{w.postMessage({pw:pw,salt:Array.from(new Uint8Array(salt)),it:it})}catch(e){if(!done){done=true;kdfMain(pw,salt,it).then(res,rej)}}});
+ var to=new Promise(function(res){setTimeout(function(){res(null)},25000)});
+ var r=await Promise.race([wp,to]);
+ if(r)return r;WK=true;return kdfMain(pw,salt,it)}
 async function dec(key,iv,ct){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct)))}
 function rawStr(a){return btoa(String.fromCharCode.apply(null,new Uint8Array(a)))}
 async function seal(data){var iv=crypto.getRandomValues(new Uint8Array(12));

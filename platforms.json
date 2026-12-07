@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-07T20:12:14.942971+02:00",
- "generated_label": "07/12 20:12",
+ "generated_at": "2026-12-07T20:14:28.651400+02:00",
+ "generated_label": "07/12 20:14",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "07/12 20:12",
+   "read_at": "07/12 20:14",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -352,7 +352,7 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "07/12 20:12",
+   "read_at": "07/12 20:14",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {

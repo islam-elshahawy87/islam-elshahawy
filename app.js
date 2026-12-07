@@ -36,6 +36,8 @@ function loadPlat(){return fetch('platforms.json?v='+Date.now(),{cache:'no-store
 function nf(v){return v==null?'—':Number(v).toLocaleString('en-US')}
 function sumOf(vs,k){var t=0;for(var i=0;i<vs.length;i++){if(vs[i][k]==null)return null;t+=vs[i][k]}return t}
 var PN={youtube:'يوتيوب',instagram:'انستجرام',tiktok:'تيك توك',facebook:'فيسبوك'};
+var PU={youtube:'https://studio.youtube.com',instagram:'https://www.instagram.com/leh.bnsal/',tiktok:'https://www.tiktok.com/@islammagdy8216',facebook:'https://www.facebook.com/101998085333030'};
+function openBtn(k){return '<a href="'+PU[k]+'" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #2a2a35;background:#16161d;color:inherit;text-decoration:none;font-weight:600;font-size:14px">افتح '+PN[k]+'</a>'}
 function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقدرتش أجيب أرقام المنصات ومفيش نسخة محفوظة.':'بجيب الأرقام...');
  var age=(Date.now()-Date.parse(PL.generated_at))/36e5,old=age>5;
  var h='<h2>المنصات</h2><p class="note">آخر تحديث: '+esc(PL.generated_label)+((PLERR||!navigator.onLine)?' · النت مقطوع أو الملف مش متاح، دي آخر نسخة محفوظة':'')+'</p>'+(old?'<div class="stale" style="margin:8px 0">آخر قراءة من '+Math.floor(age)+' ساعة. الأرقام ممكن تكون قديمة.</div>':'');
@@ -48,7 +50,7 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
   if(k==='facebook'){var tt=p.totals||{},nfv=tt.net_followers_30d;
    xtra=stat(nf(tt.engagement_30d),'تفاعل (30 يوم)')+stat(nfv==null?'—':(nfv>0?'+':'')+nf(nfv),'صافي المتابعين (30 يوم)');}
   h+='<div class="grid" style="margin-top:10px">'+(p.followers==null&&p.followers_display?stat(esc(p.followers_display),'متابعين (تقريبي)'):stat(nf(p.followers),'متابعين'))+stat(nf(tv),(vs.length?'مشاهدات (مجموع '+vs.length+' فيديو)':'مشاهدات'))+stat(nf(likes),k==='tiktok'?'لايكات الحساب':'لايكات')+stat(nf(tc),'كومنتات')+xtra+'</div>';
-  h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+'</div>'});
+  h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+openBtn(k)+'</div>'});
  return h+'<p class="note">"—" معناها الرقم مش متاح من المصدر. مفيش أي رقم متقدّر.</p>'}
 var R={
 plat:platCards,

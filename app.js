@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207t';
+var AV='20261207u';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -39,7 +39,7 @@ function valid(j){return j&&j.app&&Array.isArray(j.projects)&&j.week&&j.totals&&
 async function doImport(file){var m=$('imsg');m.hidden=false;m.className='note';m.textContent='بقرا الملف...';
  try{var j=JSON.parse(await file.text());if(!valid(j))throw 0;D=j;await seal(D);show()}catch(e){m.className='err';m.textContent='الملف مش صالح. اختار ملف البيانات اللي اتسلمك.'}}
 function importBox(){return '<div class="card"><div class="ttl">حمّل ملف البيانات</div><p class="meta">اختار الملف من جهازك. هيتشفّر بالكود بتاعك ويتخزن في المتصفح ده بس.</p><input type="file" id="imp" accept=".json,application/json"><p id="imsg" class="note" hidden></p></div>'}
-var PAGES=[['home','◎','نظرة عامة'],['plat','▣','المنصات'],['smart','✓','مهام'],['forget','!','ممكن تنساها'],['proj','▦','مشاريع'],['follow','↺','متابعات'],['ideas','✦','أفكار'],['log','≡','النشاط'],['week','▤','الأسبوع']];
+var PAGES=[['home','◎','نظرة عامة'],['plat','▣','المنصات'],['smart','✓','مهام'],['forget','!','ممكن تنساها'],['proj','▦','مشاريع'],['follow','↺','متابعات'],['ideas','✦','أفكار'],['log','≡','النشاط'],['week','▤','الأسبوع'],['backup','⤓','نسخة احتياطية']];
 function counts(){var t={open:0,done:0,canc:0,all:0};D.projects.forEach(function(p){p.tasks.forEach(function(k){t.all++;if(k.status==='open')t.open++;else if(k.status==='completed')t.done++;else t.canc++})});return t}
 function empty(m){return '<div class="empty">'+esc(m)+'</div>'}
 function trBadge(tr){var DASHM='<span style="font-size:11px;font-weight:600;margin-top:3px;display:block;color:var(--mut);opacity:.65">\u2014</span>';if(!tr)return DASHM;var p=tr.pct,d=tr.delta,t='';
@@ -140,6 +140,40 @@ function fList(proj){return fTx('readonly',function(st){return st.index('proj').
 function fAdd(rec){return fTx('readwrite',function(st){return st.put(rec)})}
 function fDel(id){return fTx('readwrite',function(st){return st.delete(id)})}
 function fGet(id){return fTx('readonly',function(st){return st.get(id)})}
+function fAll(){return fTx('readonly',function(st){return st.getAll()})}
+function blobB64(b){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var s=String(r.result);res(s.slice(s.indexOf(',')+1))};r.onerror=rej;r.readAsDataURL(b)})}
+function b64Blob(s,t){var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:t||'application/octet-stream'})}
+function bkMsg(id,t,ok){var m=document.getElementById(id);if(!m)return;m.hidden=false;m.className=ok?'note':'err';m.textContent=t}
+async function bkExport(){
+ bkMsg('bkmsg','بجهز الملف...',true);
+ try{
+  var rows=await fAll(),files=[],i;
+  for(i=0;i<rows.length;i++){var f=rows[i];files.push({id:f.id,proj:f.proj,name:f.name,size:f.size,type:f.type,at:f.at,b64:await blobB64(f.blob)})}
+  var doc={app:'islam-dashboard',kind:'backup',v:1,exported_at:new Date().toISOString(),data:D,files:files};
+  var blob=new Blob([JSON.stringify(doc)],{type:'application/json'});
+  var d=new Date(),p2=function(n){return (n<10?'0':'')+n};
+  var st=''+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes());
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='islam-dashboard-backup-'+st+'.json';
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},60000);
+  bkMsg('bkmsg','تم — الملف فيه '+files.length+' ملف و'+((D&&D.projects)?D.projects.length:0)+' مشروع.',true);
+ }catch(err){bkMsg('bkmsg','مقدرتش أعمل النسخة: '+(err&&err.message?err.message:'خطأ'),false)}
+}
+async function bkImport(file){
+ bkMsg('bkimsg','بسترجع...',true);
+ try{
+  var j=JSON.parse(await file.text());
+  var data=(j&&j.kind==='backup')?j.data:j;
+  if(!valid(data))throw new Error('الملف مش نسخة احتياطية صالحة.');
+  D=data;await seal(D);
+  var n=0,i;
+  if(j&&j.files&&j.files.length){for(i=0;i<j.files.length;i++){var f=j.files[i];
+   var blob=b64Blob(f.b64,f.type);
+   await fAdd({id:f.id||('f'+Date.now()+Math.random().toString(36).slice(2,8)),proj:f.proj,name:f.name,size:f.size||blob.size,type:f.type||'',at:f.at||Date.now(),blob:blob});n++}}
+  page='backup';show();render();
+  bkMsg('bkimsg','تم الاسترجاع — رجع '+((D.projects&&D.projects.length)||0)+' مشروع و'+n+' ملف.',true);
+ }catch(err){bkMsg('bkimsg','مقدرتش أسترجع: '+(err&&err.message?err.message:'خطأ'),false)}
+}
 function fsz(n){if(n==null)return '—';if(n<1024)return n+' بايت';if(n<1048576){var k=n/1024;return (k<10?k.toFixed(1):Math.round(k))+' كيلوبايت'}return (n/1048576).toFixed(1)+' ميجا'}
 function fBlock(pi){return '<div class="flbox"><div class="flh"><span class="flt">ملفات المشروع</span><button class="tgb fadd" data-fadd="'+pi+'">إضافة ملف</button></div>'
  +'<p class="note fln">الملفات دي محفوظة على الجهاز ده بس — مش بتترفع على أي سيرفر ومش بتتزامن مع أجهزتك التانية.</p>'
@@ -182,7 +216,13 @@ document.addEventListener('change',function(e){
 
 var R={
 plat:platCards,
-home:function(){var c=counts(),pr=D.projects.filter(function(p){return p.total&&!p.arch});
+backup:function(){var np=0,nt=0;if(D&&D.projects){np=D.projects.length;D.projects.forEach(function(p){nt+=p.tasks.length})}
+  return '<h2>نسخة احتياطية</h2>'
+  +'<p class="note">الكود بتاعك هو مفتاح التشفير. لو نسيته مفيش طريقة نرجّع البيانات من غيره — النسخة الاحتياطية هي الطريقة الوحيدة.</p>'
+  +'<div class="card"><div class="ttl">تنزيل نسخة احتياطية</div><p class="meta">ملف واحد فيه بياناتك ('+nf(np)+' مشروع · '+nf(nt)+' مهمة) وكل ملفات المشاريع اللي على الجهاز ده.</p><button class="tgb" data-bkexp="1" style="padding:10px 16px">تنزيل النسخة</button><p id="bkmsg" class="note" hidden></p></div>'
+  +'<div class="card"><div class="ttl">استرجاع من نسخة احتياطية</div><p class="meta">اختار الملف اللي نزّلته قبل كده — بيرجّع المشاريع والمهام والملفات زي ما كانوا.</p><button class="tgb" data-bkimp="1" style="padding:10px 16px">استرجاع</button><input type="file" id="bkimp" accept=".json,application/json" hidden><p id="bkimsg" class="note" hidden></p></div>'
+  +'<p class="note">الملف بيتخزن على جهازك بس. احتفظ بيه في مكان آمن — أي حد معاه الملف يقدر يقرا اللي فيه.</p>'},
+ home:function(){var c=counts(),pr=D.projects.filter(function(p){return p.total&&!p.arch});
  return '<h2>نظرة عامة</h2><div class="grid">'+stat(pr.length,'مشاريع')+stat(c.all,'مهام مسجّلة')+stat(c.open,'مفتوحة')+stat(c.done,'خلصت')+stat(D.followups.length,'مستنية ردك')+stat(D.stale.length,'من غير حركة 48 ساعة+')+'</div><p class="note">'+esc(D.source)+'</p>'
  +'<h2>المشاريع المفتوحة</h2>'+(pr.filter(function(p){return p.open}).sort(function(a,b){return b.open-a.open}).map(function(p){return '<div class="card"><div class="row"><span class="ttl">'+esc(p.name)+'</span><span class="badge b-open">'+p.open+' مفتوحة</span></div><div class="meta">آخر حركة: '+esc(p.last_label||'غير معروف')+'</div>'+tgBtn('بخصوص مشروع: '+p.name+' — ')+'</div>'}).join('')||empty('مفيش مشاريع مفتوحة'))},
 smart:function(){return '<h2>المهام الذكية</h2>'+(D.smart.length?D.smart.map(function(s){return '<div class="card'+(s.k==='wait'?' hi':'')+'"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge '+(s.k==='wait'?'b-wait':'b-stale')+'">'+(s.k==='wait'?'مستنية ردك':'واقفة')+'</span></div><div class="meta">'+esc(s.project)+' · '+esc(s.why)+'</div></div>'}).join(''):empty('مفيش مهام محتاجة تدخل دلوقتي'))},
@@ -245,6 +285,10 @@ window.addEventListener('online',function(){check();loadPlat()});document.addEve
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='rf')refreshNow()});
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[data-web]'):null;if(!a)return;var w=a.getAttribute('data-web');setTimeout(function(){if(!document.hidden)window.open(w,'_blank')},1200)});
 document.addEventListener('change',function(e){if(e.target.id==='imp'&&e.target.files[0])doImport(e.target.files[0])});
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+ var x=e.target.closest('[data-bkexp]');if(x){bkExport();return}
+ var y=e.target.closest('[data-bkimp]');if(y){var i=document.getElementById('bkimp');if(i){i.value='';i.click()}return}});
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='bkimp'&&e.target.files[0])bkImport(e.target.files[0])});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){page=b.dataset.p;render();return}var v=e.target.closest('[data-v]');if(v){view=v.dataset.v;render()}});
 $('gf').addEventListener('submit',async function(e){e.preventDefault();var ge=$('ge'),pw=$('pw').value;ge.hidden=true;
  if(MODE==='setup'){if(pw.length<6){ge.textContent='الكود لازم يكون 6 حروف على الأقل.';ge.hidden=false;return}

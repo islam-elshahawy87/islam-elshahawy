@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207w';
+var AV='20261207x';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -246,6 +246,24 @@ document.addEventListener('change',function(e){
  try{e.target.value=''}catch(x){}
 });
 
+var TQ='';
+function nq(s){return String(s==null?'':s).toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()}
+function tRes(q){
+ if(!q||!D||!D.projects)return '';
+ var n=nq(q),out=[],tot=0;
+ D.projects.forEach(function(p,pi){
+  if(!p.tasks||!p.tasks.length)return;
+  var pm=nq(p.name||'').indexOf(n)>=0;
+  p.tasks.forEach(function(k,ki){
+   if(pm||nq(k.title||'').indexOf(n)>=0){tot++;if(out.length<150)out.push([p,pi,k,ki])}
+  });
+ });
+ if(!tot)return '<div class="card"><p class="meta">مفيش نتيجة لـ «'+esc(q)+'». جرّب كلمة أقل، أو جزء من اسم المشروع.</p></div>';
+ var rows=out.map(function(x){var p=x[0],k=x[2],st=k.status==='open'?(k.age||''):k.status==='paused'?'متوقفة':k.status==='completed'?'خلصت':'';
+  return '<div class="srow" data-edit="'+x[1]+':'+x[3]+'"><div class="st">'+esc(k.title)+'</div><div class="sp">'+esc(p.name)+(st?' · '+esc(st):'')+'</div></div>'}).join('');
+ return '<div class="card"><div class="row"><span class="ttl">'+nf(tot)+' نتيجة</span>'+(tot>out.length?'<span class="badge">أول '+nf(out.length)+'</span>':'')+'</div>'+rows+'</div>';
+}
+function sBox(){return '<div class="sbox"><input id="tq" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على مهمة أو مشروع…" value="'+esc(TQ)+'">'+(TQ?'<button class="tgb" data-tqclr="1">مسح</button>':'')+'</div>'}
 var R={
 plat:platCards,
 backup:function(){var np=0,nt=0;if(D&&D.projects){np=D.projects.length;D.projects.forEach(function(p){nt+=p.tasks.length})}
@@ -265,15 +283,15 @@ backup:function(){var np=0,nt=0;if(D&&D.projects){np=D.projects.length;D.project
 smart:function(){return '<h2>المهام الذكية</h2>'+(D.smart.length?D.smart.map(function(s){return '<div class="card'+(s.k==='wait'?' hi':'')+'"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge '+(s.k==='wait'?'b-wait':'b-stale')+'">'+(s.k==='wait'?'مستنية ردك':'واقفة')+'</span></div><div class="meta">'+esc(s.project)+' · '+esc(s.why)+'</div></div>'}).join(''):empty('مفيش مهام محتاجة تدخل دلوقتي'))},
 forget:function(){return '<h2>حاجات ممكن تنساها</h2><p class="note">مهام مفتوحة مفيش عليها حركة 48 ساعة أو أكتر.</p>'+(D.stale.length?D.stale.map(function(s){return '<div class="card"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge b-stale">'+esc(s.age)+'</span></div><div class="meta">'+esc(s.project)+'</div></div>'}).join(''):empty('مفيش حاجة واقفة'))},
 proj:function(){var pr=D.projects.filter(function(p){return p.total});
- var h='<h2>المشاريع</h2><div class="seg"><button data-v="cards" class="'+(view==='cards'?'on':'')+'">كروت</button><button data-v="kan" class="'+(view==='kan'?'on':'')+'">كانبان</button></div>';
+ var h='<h2>المشاريع</h2>'+sBox()+'<div id="tres">'+tRes(TQ)+'</div><div id="pwrap"'+(TQ?' hidden':'')+'><div class="seg"><button data-v="cards" class="'+(view==='cards'?'on':'')+'">كروت</button><button data-v="kan" class="'+(view==='kan'?'on':'')+'">كانبان</button></div>';
  if(view==='kan'){var cols=[['open','مفتوحة'],['completed','خلصت']];
   return h+'<div class="kan">'+cols.map(function(c){var items=[];pr.forEach(function(p){var pi=D.projects.indexOf(p);p.tasks.forEach(function(k,ki){if(k.status===c[0])items.push([p,k,pi,ki])})});
-   return '<div><h3>'+c[1]+' ('+items.length+')</h3>'+(items.slice(0,25).map(function(x){return '<div class="k" data-edit="'+x[2]+':'+x[3]+'" style="cursor:pointer">'+esc(x[1].title)+'<div class="meta">'+esc(x[0].name)+'</div></div>'}).join('')||empty('فاضي'))+(items.length>25?'<p class="note">و'+(items.length-25)+' كمان</p>':'')+'</div>'}).join('')+'</div>'}
+   return '<div><h3>'+c[1]+' ('+items.length+')</h3>'+(items.slice(0,25).map(function(x){return '<div class="k" data-edit="'+x[2]+':'+x[3]+'" style="cursor:pointer">'+esc(x[1].title)+'<div class="meta">'+esc(x[0].name)+'</div></div>'}).join('')||empty('فاضي'))+(items.length>25?'<p class="note">و'+(items.length-25)+' كمان</p>':'')+'</div>'}).join('')+'</div>'+'</div>'}
  return h+pr.map(function(p){var pi=D.projects.indexOf(p);var pct=p.total?Math.round(p.done/p.total*100):0;
   return '<div class="card"><details><summary><div class="row"><span class="ttl">'+esc(p.name)+'</span><span class="badge">'+p.total+' مهمة</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="meta">'+p.open+' مفتوحة · '+p.done+' خلصت'+(p.canceled?' · '+p.canceled+' ملغية':'')+' · آخر حركة '+esc(p.last_label||'؟')+'</div>'+tgBtn('بخصوص مشروع: '+p.name+' — ')+'</summary>'
   +p.tasks.map(function(k,ki){return '<div class="task '+(k.status==='completed'?'done':k.status==='open'?'':'canc')+'" data-edit="'+pi+':'+ki+'" style="cursor:pointer"><span class="dot"></span><span style="flex:1">'+esc(k.title)+'</span><span class="age">'+(k.status==='open'?esc(k.age):k.status==='paused'?'متوقفة':k.status==='completed'?'خلصت':'')+'</span></div>'}).join('')
   +fBlock(pi)
-  +'<div style="padding:8px 0"><button class="tgb" data-add="'+pi+'" style="padding:8px 14px">+ مهمة</button></div></details></div>'}).join('')},
+  +'<div style="padding:8px 0"><button class="tgb" data-add="'+pi+'" style="padding:8px 14px">+ مهمة</button></div></details></div>'}).join('')+'</div>'},
 follow:function(){return '<h2>المتابعات</h2><p class="note">مهام مفتوحة شغّالة عندك إنت.</p>'+(D.followups.length?D.followups.map(function(s){return '<div class="card hi"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge b-wait">'+esc(s.age)+'</span></div><div class="meta">'+esc(s.project)+'</div></div>'}).join(''):empty('مفيش متابعات'))},
 ideas:function(){return '<h2>الأفكار</h2>'+(D.ideas.length?D.ideas.map(function(s){return '<div class="card"><div class="row"><span class="ttl">'+esc(s.title)+'</span>'+badge(s.status)+'</div>'+(s.note?'<div class="meta">'+esc(s.note)+'</div>':'')+'</div>'}).join(''):empty('مفيش أفكار مسجّلة'))},
 log:function(){return '<h2>سجل النشاط</h2><p class="note">آخر '+D.activity.length+' حركة خلال 14 يوم.</p>'+(D.activity.length?'<div class="tl">'+D.activity.map(function(a){return '<div class="ev"><div class="t">'+esc(a.at_h)+' · '+esc(a.project)+'</div><div class="x">'+esc(a.text)+'</div></div>'}).join('')+'</div>':empty('مفيش نشاط'))},
@@ -327,6 +345,12 @@ document.addEventListener('click',function(e){if(!e.target.closest)return;
  var y=e.target.closest('[data-bkimp]');if(y){var i=document.getElementById('bkimp');if(i){i.value='';i.click()}return}
  var z=e.target.closest('[data-ckchg]');if(z){changeCode();return}});
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='bkimp'&&e.target.files[0])bkImport(e.target.files[0])});
+document.addEventListener('input',function(e){if(!e.target||e.target.id!=='tq')return;
+ TQ=e.target.value.trim();
+ var c=document.getElementById('tres');if(c)c.innerHTML=tRes(TQ);
+ var w=document.getElementById('pwrap');if(w)w.hidden=!!TQ;});
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+ if(e.target.closest('[data-tqclr]')){TQ='';render();var i=document.getElementById('tq');if(i)i.focus();return}});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){page=b.dataset.p;render();return}var v=e.target.closest('[data-v]');if(v){view=v.dataset.v;render()}});
 $('gf').addEventListener('submit',async function(e){e.preventDefault();var ge=$('ge'),pw=$('pw').value;ge.hidden=true;
  if(MODE==='setup'){if(pw.length<6){ge.textContent='الكود لازم يكون 6 حروف على الأقل.';ge.hidden=false;return}

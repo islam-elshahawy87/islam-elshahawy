@@ -76,3 +76,5 @@ input[type=file]{width:100%;color:var(--mut);background:var(--card2);border:1px 
 .tgb{display:inline-block;font-size:11px;color:#c9b8ff;border:1px solid #3a3358;background:#161327;border-radius:8px;padding:3px 8px;text-decoration:none;white-space:nowrap}
 .tgb.top{margin-inline-start:auto;align-self:center}
 header{display:flex;align-items:center;gap:8px}
+
+.stat .win{font-size:10px;opacity:.55;display:block;margin-top:2px}

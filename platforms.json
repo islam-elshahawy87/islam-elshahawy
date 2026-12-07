@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-07T11:14:29.280968+02:00",
- "generated_label": "07/12 11:14",
+ "generated_at": "2026-12-07T11:32:58.514854+02:00",
+ "generated_label": "07/12 11:32",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "07/12 11:14",
+   "read_at": "07/12 11:32",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
-     "title": "2 leh 07 final",
-     "published": "07/12 11:14",
-     "views": 0,
+     "title": "ليه صوتك بيبان غريب؟ السبب في عضم راسك | ليه #7",
+     "published": "07/12 11:18",
+     "views": 1,
      "likes": 0,
      "comments": 0,
      "engagement": null
@@ -21,15 +21,7 @@
     {
      "title": "ليه بنخاف من رأي الناس؟ مش عشان احنا ضعيفين | ليه #8",
      "published": "07/12 11:13",
-     "views": 0,
-     "likes": 0,
-     "comments": 0,
-     "engagement": null
-    },
-    {
-     "title": "1 leh 08 final",
-     "published": "07/12 10:58",
-     "views": 0,
+     "views": 1,
      "likes": 0,
      "comments": 0,
      "engagement": null
@@ -115,7 +107,7 @@
     "subs_gained_30d": 3,
     "subs_lost_30d": 0,
     "channel_views": 1034,
-    "video_count": 9
+    "video_count": 10
    },
    "trend": {
     "views": null,
@@ -137,7 +129,7 @@
   },
   "tiktok": {
    "status": "ok",
-   "read_at": "07/12 09:14",
+   "read_at": "07/12 11:32",
    "followers": 1,
    "likes_total": 36,
    "videos": [
@@ -182,21 +174,36 @@
      "url": "https://www.tiktok.com/@islammagdy8216/video/7714080300678106389"
     }
    ],
-   "note": "لايكات وكومنتات كل فيديو غير متاحة من صفحة الحساب. لايكات الحساب إجمالي."
+   "note": "لايكات وكومنتات كل فيديو غير متاحة من صفحة الحساب. لايكات الحساب إجمالي.",
+   "trend": {
+    "views": 0,
+    "followers": 0,
+    "likes": null,
+    "comments": null,
+    "delta": {
+     "views": 0,
+     "followers": 0
+    },
+    "prev": {
+     "views_30d": 1216,
+     "followers": 1
+    },
+    "window": "مقارنة بآخر قراءة (07/12 09:14)"
+   }
   },
   "instagram": {
    "status": "ok",
-   "read_at": "07/12 09:14",
+   "read_at": "07/12 11:32",
    "followers": 236,
    "videos": [
     {
      "id": "DgnnLq5jwx2",
-     "views": 203,
+     "views": 207,
      "url": "https://www.instagram.com/leh.bnsal/reel/DgnnLq5jwx2/"
     },
     {
      "id": "Dgnm8xOE93b",
-     "views": 188,
+     "views": 191,
      "url": "https://www.instagram.com/leh.bnsal/reel/Dgnm8xOE93b/"
     },
     {
@@ -235,13 +242,28 @@
      "url": "https://www.instagram.com/leh.bnsal/reel/DgYMbQ6ocja/"
     }
    ],
-   "note": "المشاهدات من شبكة الريلز. اللايكات والكومنتات غير متاحة."
+   "note": "المشاهدات من شبكة الريلز. اللايكات والكومنتات غير متاحة.",
+   "trend": {
+    "views": 0,
+    "followers": 0,
+    "likes": null,
+    "comments": null,
+    "delta": {
+     "views": 7,
+     "followers": 0
+    },
+    "prev": {
+     "views_30d": 1519,
+     "followers": 236
+    },
+    "window": "مقارنة بآخر قراءة (07/12 09:14)"
+   }
   },
   "facebook": {
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "07/12 11:14",
+   "read_at": "07/12 11:32",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {

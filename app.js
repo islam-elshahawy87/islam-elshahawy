@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207h';
+var AV='20261207i';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -36,7 +36,7 @@ function trBadge(tr){if(!tr)return '';var p=tr.pct,d=tr.delta,t='';
  else if(p===0){t='= 0%'}
  if(!t)return '';var up=t.charAt(0)==='\u25b2';
  return '<span style="font-size:11px;font-weight:600;margin-top:3px;display:block;color:'+(up?'#7ee2a8':'#ff9b9b')+'">'+t+'</span>'}
-function stat(n,l,tr){return '<div class="stat"><b>'+n+'</b><span>'+esc(l)+'</span>'+trBadge(tr)+'</div>'}
+function stat(n,l,tr,win){return '<div class="stat"><b>'+n+'</b><span>'+esc(l)+'</span>'+(win?'<span class="win">'+esc(win)+'</span>':'')+trBadge(tr)+'</div>'}
 function badge(s){return s==='open'?'<span class="badge b-open">مفتوحة</span>':s==='completed'?'<span class="badge b-done">خلصت</span>':'<span class="badge">ملغية</span>'}
 function saveLocal(){if(!KEY)return;seal(D).catch(function(){})}
 function reCount(){D.projects.forEach(function(p){var o=0,d=0,c=0;p.tasks.forEach(function(k){if(k.status==='open')o++;else if(k.status==='completed')d++;else c++});p.total=p.tasks.length;p.open=o;p.done=d;p.canceled=c})}
@@ -75,18 +75,31 @@ var PD={youtube:'youtube://www.youtube.com/@leh_bnsal'};
 function openBtn(k){var w=PU[k],d=PD[k]||'';return '<a href="'+(d||w)+'"'+(d?' data-web="'+w+'"':' target="_blank"')+' rel="noopener" style="display:block;text-align:center;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #2a2a35;background:#16161d;color:inherit;text-decoration:none;font-weight:600;font-size:14px">افتح '+PN[k]+'</a>'}
 function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقدرتش أجيب أرقام المنصات ومفيش نسخة محفوظة.':'بجيب الأرقام...');
  var age=(Date.now()-Date.parse(PL.generated_at))/36e5,old=age>5;
- var h='<h2>المنصات</h2><p class="note">آخر تحديث: '+esc(PL.generated_label)+((PLERR||!navigator.onLine)?' · النت مقطوع أو الملف مش متاح، دي آخر نسخة محفوظة':'')+'</p>'+(old?'<div class="stale" style="margin:8px 0">آخر قراءة من '+Math.floor(age)+' ساعة. الأرقام ممكن تكون قديمة.</div>':'');
+ var h='<h2>المنصات</h2>'+((PLERR||!navigator.onLine)?'<p class="note">النت مقطوع أو الملف مش متاح، دي آخر نسخة محفوظة</p>':'')+(old?'<div class="stale" style="margin:8px 0">آخر قراءة من '+Math.floor(age)+' ساعة. الأرقام ممكن تكون قديمة.</div>':'');
  ['youtube','instagram','tiktok','facebook'].forEach(function(k){var p=PL.platforms[k];if(!p)return;
   h+='<div class="card"><div class="row"><span class="ttl">'+PN[k]+'</span>'+(p.status==='ok'?'<span class="badge b-done">اتقرا</span>':(p.status==='partial'?'<span class="badge b-done">جزئي</span>':'<span class="badge">'+(p.status==='not_collected'?'لسه ما اتقراش':'فشلت القراءة')+'</span>'))+'</div>'
+  +'<div class="meta">آخر قراءة: '+esc(p.read_at||'—')+'</div>'
   if(p.status==='failed'||p.status==='not_collected'){h+='<div class="meta">'+esc(p.note||'')+'</div></div>';return}
-  var vs=p.videos||[],tv=vs.length?sumOf(vs,'views'):null,tc=vs.length?sumOf(vs,'comments'):null,tl=vs.length?sumOf(vs,'likes'):null;
-  var likes=k==='tiktok'?p.likes_total:tl;
+  var vs=p.videos||[],tt=p.totals||{};
   var T=p.trend||{},PR=T.prev||{},DL=T.delta||{};
   function mt(pk,prevk){if(T[pk]==null&&DL[pk]==null)return null;return {pct:T[pk],delta:DL[pk],prev:PR[prevk]}}
-  var xtra='';
-  if(k==='facebook'){var tt=p.totals||{},nfv=tt.net_followers_30d;
-   xtra=stat(nf(tt.engagement_30d),'تفاعل (30 يوم)',mt('engagement','engagement_30d'))+stat(nfv==null?'—':(nfv>0?'+':'')+nf(nfv),'صافي المتابعين (30 يوم)');}
-  h+='<div class="grid" style="margin-top:10px">'+(p.followers==null&&p.followers_display?stat(esc(p.followers_display),'متابعين (تقريبي)',mt('followers','followers')):stat(nf(p.followers),'متابعين',mt('followers','followers')))+stat(nf(tv),(vs.length?'مشاهدات (مجموع '+vs.length+' فيديو)':'مشاهدات'),mt('views','views_30d'))+stat(nf(likes),k==='tiktok'?'لايكات الحساب':'لايكات',mt('likes','likes_30d'))+stat(nf(tc),'كومنتات',mt('comments','comments_30d'))+xtra+'</div>';
+  var W30='آخر 30 يوم',WT='إجمالي',WN='دلوقتي',g='';
+  var fol=(p.followers==null&&p.followers_display)?stat(esc(p.followers_display),'متابعين (تقريبي)',null,WN):stat(nf(p.followers),'متابعين',null,WN);
+  if(k==='youtube'){g=fol
+   +stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)
+   +stat(nf(tt.likes_30d),'لايكات',mt('likes','likes_30d'),W30)
+   +stat(nf(tt.comments_30d),'كومنتات',mt('comments','comments_30d'),W30);}
+  else if(k==='facebook'){var nfv=tt.net_followers_30d;g=fol
+   +stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)
+   +stat(nf(tt.engagement_30d),'تفاعل',mt('engagement','engagement_30d'),W30)
+   +stat(nfv==null?'—':(nfv>0?'+':'')+nf(nfv),'صافي المتابعين',null,W30)
+   +stat(vs.length?nf(sumOf(vs,'comments')):'—','كومنتات الريلز',null,WT);}
+  else{var tv2=vs.length?sumOf(vs,'views'):null;var lk=k==='tiktok'?p.likes_total:(vs.length?sumOf(vs,'likes'):null);g=fol
+   +stat(nf(tv2),'مشاهدات'+(vs.length?' ('+vs.length+' فيديو)':''),null,WT)
+   +stat(nf(lk),k==='tiktok'?'لايكات الحساب':'لايكات',null,WT)
+   +stat('—','كومنتات',null,WT);}
+  h+='<div class="grid" style="margin-top:10px">'+g+'</div>';
+  if(k==='youtube'&&tt.channel_views!=null)h+='<p class="note">إجمالي مشاهدات القناة: '+nf(tt.channel_views)+(tt.video_count!=null?' · عدد الفيديوهات: '+nf(tt.video_count):'')+'</p>';
   h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+(T.window?'<p class="note">'+esc(T.window)+'</p>':'')+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+openBtn(k)+'</div>'});
  return h+'<p class="note">"—" معناها الرقم مش متاح من المصدر. مفيش أي رقم متقدّر.</p>'}
 var R={
@@ -99,8 +112,8 @@ forget:function(){return '<h2>حاجات ممكن تنساها</h2><p class="not
 proj:function(){var pr=D.projects.filter(function(p){return p.total});
  var h='<h2>المشاريع</h2><div class="seg"><button data-v="cards" class="'+(view==='cards'?'on':'')+'">كروت</button><button data-v="kan" class="'+(view==='kan'?'on':'')+'">كانبان</button></div>';
  if(view==='kan'){var cols=[['open','مفتوحة'],['completed','خلصت']];
-  return h+'<div class="kan">'+cols.map(function(c){var items=[];pr.forEach(function(p){p.tasks.forEach(function(k){if(k.status===c[0])items.push([p,k])})});
-   return '<div><h3>'+c[1]+' ('+items.length+')</h3>'+(items.slice(0,25).map(function(x){return '<div class="k">'+esc(x[1].title)+'<div class="meta">'+esc(x[0].name)+'</div></div>'}).join('')||empty('فاضي'))+(items.length>25?'<p class="note">و'+(items.length-25)+' كمان</p>':'')+'</div>'}).join('')+'</div>'}
+  return h+'<div class="kan">'+cols.map(function(c){var items=[];pr.forEach(function(p){var pi=D.projects.indexOf(p);p.tasks.forEach(function(k,ki){if(k.status===c[0])items.push([p,k,pi,ki])})});
+   return '<div><h3>'+c[1]+' ('+items.length+')</h3>'+(items.slice(0,25).map(function(x){return '<div class="k" data-edit="'+x[2]+':'+x[3]+'" style="cursor:pointer">'+esc(x[1].title)+'<div class="meta">'+esc(x[0].name)+'</div></div>'}).join('')||empty('فاضي'))+(items.length>25?'<p class="note">و'+(items.length-25)+' كمان</p>':'')+'</div>'}).join('')+'</div>'}
  return h+pr.map(function(p){var pi=D.projects.indexOf(p);var pct=p.total?Math.round(p.done/p.total*100):0;
   return '<div class="card"><details><summary><div class="row"><span class="ttl">'+esc(p.name)+'</span><span class="badge">'+p.total+' مهمة</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="meta">'+p.open+' مفتوحة · '+p.done+' خلصت'+(p.canceled?' · '+p.canceled+' ملغية':'')+' · آخر حركة '+esc(p.last_label||'؟')+'</div>'+tgBtn('بخصوص مشروع: '+p.name+' — ')+'</summary>'
   +p.tasks.map(function(k,ki){return '<div class="task '+(k.status==='completed'?'done':k.status==='open'?'':'canc')+'" data-edit="'+pi+':'+ki+'" style="cursor:pointer"><span class="dot"></span><span style="flex:1">'+esc(k.title)+'</span><span class="age">'+(k.status==='open'?esc(k.age):k.status==='paused'?'متوقفة':k.status==='completed'?'خلصت':'')+'</span></div>'}).join('')

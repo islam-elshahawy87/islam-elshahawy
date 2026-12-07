@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207o';
+var AV='20261207p';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -109,12 +109,18 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
    +stat(nfv==null?DASH:(nfv>0?'+':'')+nf(nfv),'صافي المتابعين',null,W30)
    +stat(vs.length?nf(vs.length):DASH,'ريلز',null,WT)
    +cmtCard(vs.length?sumOf(vs,'comments'):null,'كومنتات الريلز',WT);}
+  else if(k==='instagram'){g=stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)+folCard()
+   +stat(nf(tt.likes_30d),'لايكات',mt('likes','likes_30d'),W30)
+   +stat(DASH,'صافي المتابعين',null,NAW)
+   +stat(cnt==null?DASH:nf(cnt),'ريلز',null,WT)
+   +cmtCard(tt.comments_30d,'كومنتات',W30);}
   else{var tv2=vs.length?sumOf(vs,'views'):null;var lk=k==='tiktok'?p.likes_total:(vs.length?sumOf(vs,'likes'):null);g=stat(nf(tv2),'مشاهدات'+(vs.length?' ('+vs.length+' فيديو)':''),null,WT)+folCard()
    +stat(nf(lk),k==='tiktok'?'لايكات الحساب':'لايكات',null,WT)
    +stat(DASH,'صافي المتابعين',null,NAW)
    +stat(cnt==null?DASH:nf(cnt),k==='instagram'?'ريلز':'فيديو',null,WT)
    +cmtCard(null,'كومنتات',NAW);}
   h+='<div class="grid" style="margin-top:10px">'+g+'</div>';
+  if(k==='instagram'&&tt.lifetime_views!=null)h+='<p class="note">إجمالي مشاهدات الـ'+(vs.length||'')+' ريلز: '+nf(tt.lifetime_views)+'</p>';
   if(k==='youtube'&&tt.channel_views!=null)h+='<p class="note">إجمالي مشاهدات القناة: '+nf(tt.channel_views)+'</p>';
   h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+((T.window&&(k==='youtube'||k==='facebook'))?'<p class="note">'+esc(T.window)+'</p>':'')+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+openBtn(k)+'</div>'});
  return h+'<p class="note">"—" معناها الرقم مش متاح من المصدر. مفيش أي رقم متقدّر.</p>'}

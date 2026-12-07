@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207p';
+var AV='20261207q';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -124,6 +124,61 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
   if(k==='youtube'&&tt.channel_views!=null)h+='<p class="note">إجمالي مشاهدات القناة: '+nf(tt.channel_views)+'</p>';
   h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+((T.window&&(k==='youtube'||k==='facebook'))?'<p class="note">'+esc(T.window)+'</p>':'')+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+openBtn(k)+'</div>'});
  return h+'<p class="note">"—" معناها الرقم مش متاح من المصدر. مفيش أي رقم متقدّر.</p>'}
+
+/* ---------- ملفات المشاريع: على الجهاز ده بس (IndexedDB) ---------- */
+var FDB='amrfiles',FSTORE='files',_fdb=null,_fpi=null;
+function fdb(){if(_fdb)return _fdb;_fdb=new Promise(function(res,rej){
+ if(!window.indexedDB){rej(new Error('no idb'));return}
+ var r=indexedDB.open(FDB,1);
+ r.onupgradeneeded=function(){var d=r.result;if(!d.objectStoreNames.contains(FSTORE)){var st=d.createObjectStore(FSTORE,{keyPath:'id'});st.createIndex('proj','proj',{unique:false})}};
+ r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}});return _fdb}
+function fTx(mode,fn){return fdb().then(function(d){return new Promise(function(res,rej){
+ var t=d.transaction(FSTORE,mode),st=t.objectStore(FSTORE),q=fn(st);
+ t.oncomplete=function(){res(q&&q.result)};t.onerror=function(){rej(t.error)}})})}
+function fList(proj){return fTx('readonly',function(st){return st.index('proj').getAll(proj)})}
+function fAdd(rec){return fTx('readwrite',function(st){return st.put(rec)})}
+function fDel(id){return fTx('readwrite',function(st){return st.delete(id)})}
+function fGet(id){return fTx('readonly',function(st){return st.get(id)})}
+function fsz(n){if(n==null)return '—';if(n<1024)return n+' بايت';if(n<1048576){var k=n/1024;return (k<10?k.toFixed(1):Math.round(k))+' كيلوبايت'}return (n/1048576).toFixed(1)+' ميجا'}
+function fBlock(pi){return '<div class="flbox"><div class="flh"><span class="flt">ملفات المشروع</span><button class="tgb fadd" data-fadd="'+pi+'">إضافة ملف</button></div>'
+ +'<p class="note fln">الملفات دي محفوظة على الجهاز ده بس — مش بتترفع على أي سيرفر ومش بتتزامن مع أجهزتك التانية.</p>'
+ +'<div class="fll" data-fll="'+pi+'"><span class="meta">…</span></div></div>'}
+function fPaint(pi){var box=document.querySelector('[data-fll="'+pi+'"]');if(!box||!D||!D.projects[pi])return;
+ fList(D.projects[pi].name).then(function(rows){if(!box.isConnected)return;
+  if(!rows||!rows.length){box.innerHTML='<span class="meta">مفيش ملفات على المشروع ده.</span>';return}
+  rows.sort(function(a,b){return (b.at||0)-(a.at||0)});
+  box.innerHTML=rows.map(function(f){return '<div class="flr"><div class="fli"><span class="flname">'+esc(f.name)+'</span><span class="meta">'+fsz(f.size)+'</span></div>'
+   +'<span class="fla"><button class="tgb" data-fopen="'+esc(f.id)+'">فتح</button><button class="tgb del" data-fdel="'+esc(f.id)+'">مسح</button></span></div>'}).join('')}
+ ).catch(function(){box.innerHTML='<span class="meta">مقدرتش أقرأ الملفات على الجهاز ده.</span>'})}
+function fPaintAll(){if(page!=='proj'||!D||!D.projects)return;D.projects.forEach(function(p,i){if(document.querySelector('[data-fll="'+i+'"]'))fPaint(i)})}
+function fInput(){var i=document.getElementById('fimp');if(i)return i;
+ i=document.createElement('input');i.type='file';i.id='fimp';i.multiple=true;i.hidden=true;i.style.display='none';document.body.appendChild(i);return i}
+document.addEventListener('click',function(e){
+ var a=e.target.closest?e.target.closest('[data-fadd]'):null;
+ if(a){_fpi=+a.getAttribute('data-fadd');var inp=fInput();try{inp.value=''}catch(x){}inp.click();return}
+ var o=e.target.closest?e.target.closest('[data-fopen]'):null;
+ if(o){fGet(o.getAttribute('data-fopen')).then(function(f){if(!f)return;
+  var u=URL.createObjectURL(f.blob),link=document.createElement('a');
+  var view=/^image\/|^application\/pdf$|^text\/plain$/.test(f.type||'');
+  link.href=u;link.rel='noopener';
+  if(view){link.target='_blank'}else{link.download=f.name}
+  document.body.appendChild(link);link.click();
+  setTimeout(function(){try{URL.revokeObjectURL(u)}catch(x){}link.remove()},60000)});return}
+ var d=e.target.closest?e.target.closest('[data-fdel]'):null;
+ if(d){if(!confirm('تمسح الملف ده من الجهاز؟'))return;fDel(d.getAttribute('data-fdel')).then(function(){fPaintAll()}).catch(function(){alert('مقدرتش أمسح الملف.')});return}
+});
+document.addEventListener('change',function(e){
+ if(!e.target||e.target.id!=='fimp')return;
+ var fl=e.target.files;if(!fl||!fl.length)return;
+ var pi=_fpi,proj=(D&&D.projects&&D.projects[pi])?D.projects[pi].name:null;
+ if(proj==null)return;
+ var arr=[],i;for(i=0;i<fl.length;i++)arr.push(fl[i]);
+ Promise.all(arr.map(function(f){return fAdd({id:'f'+Date.now()+Math.random().toString(36).slice(2,8),proj:proj,name:f.name,size:f.size,type:f.type||'',at:Date.now(),blob:f})}))
+  .then(function(){fPaint(pi)})
+  .catch(function(){alert('مقدرتش أحفظ الملف. يمكن المساحة على الجهاز خلصت.')});
+ try{e.target.value=''}catch(x){}
+});
+
 var R={
 plat:platCards,
 home:function(){var c=counts(),pr=D.projects.filter(function(p){return p.total&&!p.arch});
@@ -139,6 +194,7 @@ proj:function(){var pr=D.projects.filter(function(p){return p.total});
  return h+pr.map(function(p){var pi=D.projects.indexOf(p);var pct=p.total?Math.round(p.done/p.total*100):0;
   return '<div class="card"><details><summary><div class="row"><span class="ttl">'+esc(p.name)+'</span><span class="badge">'+p.total+' مهمة</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="meta">'+p.open+' مفتوحة · '+p.done+' خلصت'+(p.canceled?' · '+p.canceled+' ملغية':'')+' · آخر حركة '+esc(p.last_label||'؟')+'</div>'+tgBtn('بخصوص مشروع: '+p.name+' — ')+'</summary>'
   +p.tasks.map(function(k,ki){return '<div class="task '+(k.status==='completed'?'done':k.status==='open'?'':'canc')+'" data-edit="'+pi+':'+ki+'" style="cursor:pointer"><span class="dot"></span><span style="flex:1">'+esc(k.title)+'</span><span class="age">'+(k.status==='open'?esc(k.age):k.status==='paused'?'متوقفة':k.status==='completed'?'خلصت':'')+'</span></div>'}).join('')
+  +fBlock(pi)
   +'<div style="padding:8px 0"><button class="tgb" data-add="'+pi+'" style="padding:8px 14px">+ مهمة</button></div></details></div>'}).join('')},
 follow:function(){return '<h2>المتابعات</h2><p class="note">مهام مفتوحة شغّالة عندك إنت.</p>'+(D.followups.length?D.followups.map(function(s){return '<div class="card hi"><div class="row"><span class="ttl">'+esc(s.title)+'</span><span class="badge b-wait">'+esc(s.age)+'</span></div><div class="meta">'+esc(s.project)+'</div></div>'}).join(''):empty('مفيش متابعات'))},
 ideas:function(){return '<h2>الأفكار</h2>'+(D.ideas.length?D.ideas.map(function(s){return '<div class="card"><div class="row"><span class="ttl">'+esc(s.title)+'</span>'+badge(s.status)+'</div>'+(s.note?'<div class="meta">'+esc(s.note)+'</div>':'')+'</div>'}).join(''):empty('مفيش أفكار مسجّلة'))},
@@ -167,6 +223,7 @@ function drawCard(){var cv=$('cv');if(!cv)return;var x=cv.getContext('2d'),w=D.w
  $('dl').href=cv.toDataURL('image/png')}
 function render(){if(D.empty){$('app').innerHTML='<div class="fade"><h2>مفيش بيانات</h2>'+empty('مفيش بيانات — حمّل ملفك')+importBox()+platCards()+'</div>';$('nav').innerHTML='';return}
  $('app').innerHTML='<div class="fade">'+R[page]()+'</div>';
+ try{fPaintAll()}catch(x){}
  $('nav').innerHTML=PAGES.map(function(p){return '<button data-p="'+p[0]+'" class="'+(p[0]===page?'on':'')+'"><i>'+p[1]+'</i>'+p[2]+'</button>'}).join('');
  if(page==='week')drawCard();window.scrollTo(0,0)}
 function stale(off){var s=$('stale');if(off&&!D.empty){s.hidden=false;s.textContent='النت مقطوع. دي بيانات قديمة من '+D.generated_label+', مش محدّثة.'}else s.hidden=true}

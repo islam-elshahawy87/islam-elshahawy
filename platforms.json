@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-07T12:12:35.398644+02:00",
- "generated_label": "07/12 12:12",
+ "generated_at": "2026-12-07T12:14:08.992022+02:00",
+ "generated_label": "07/12 12:14",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "07/12 12:12",
+   "read_at": "07/12 12:14",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -21,7 +21,7 @@
     {
      "title": "ليه بنخاف من رأي الناس؟ مش عشان احنا ضعيفين | ليه #8",
      "published": "07/12 11:13",
-     "views": 1,
+     "views": 0,
      "likes": 0,
      "comments": 0,
      "engagement": null
@@ -129,13 +129,13 @@
   },
   "tiktok": {
    "status": "ok",
-   "read_at": "07/12 11:32",
+   "read_at": "07/12 12:14",
    "followers": 1,
    "likes_total": 36,
    "videos": [
     {
      "id": "7716274939958971654",
-     "views": 122,
+     "views": 125,
      "url": "https://www.tiktok.com/@islammagdy8216/video/7716274939958971654"
     },
     {
@@ -181,24 +181,24 @@
     "likes": null,
     "comments": null,
     "delta": {
-     "views": 0,
+     "views": 3,
      "followers": 0
     },
     "prev": {
      "views_30d": 1216,
      "followers": 1
     },
-    "window": "مقارنة بآخر قراءة (07/12 09:14)"
+    "window": "مقارنة بآخر قراءة (07/12 11:32)"
    }
   },
   "instagram": {
    "status": "ok",
-   "read_at": "07/12 11:32",
+   "read_at": "07/12 12:14",
    "followers": 236,
    "videos": [
     {
      "id": "DgnnLq5jwx2",
-     "views": 207,
+     "views": 208,
      "url": "https://www.instagram.com/leh.bnsal/reel/DgnnLq5jwx2/"
     },
     {
@@ -228,7 +228,7 @@
     },
     {
      "id": "Dgc5ImrtyqN",
-     "views": 120,
+     "views": 121,
      "url": "https://www.instagram.com/leh.bnsal/reel/Dgc5ImrtyqN/"
     },
     {
@@ -249,21 +249,21 @@
     "likes": null,
     "comments": null,
     "delta": {
-     "views": 7,
+     "views": 2,
      "followers": 0
     },
     "prev": {
-     "views_30d": 1519,
+     "views_30d": 1526,
      "followers": 236
     },
-    "window": "مقارنة بآخر قراءة (07/12 09:14)"
+    "window": "مقارنة بآخر قراءة (07/12 11:32)"
    }
   },
   "facebook": {
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "07/12 12:12",
+   "read_at": "07/12 12:14",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {

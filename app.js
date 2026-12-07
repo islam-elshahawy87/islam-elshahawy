@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207d';
+var AV='20261207e';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -38,8 +38,9 @@ function loadPlat(){return fetch('platforms.json?v='+Date.now(),{cache:'no-store
 function nf(v){return v==null?'—':Number(v).toLocaleString('en-US')}
 function sumOf(vs,k){var t=0;for(var i=0;i<vs.length;i++){if(vs[i][k]==null)return null;t+=vs[i][k]}return t}
 var PN={youtube:'يوتيوب',instagram:'انستجرام',tiktok:'تيك توك',facebook:'فيسبوك'};
-var PU={youtube:'https://studio.youtube.com',instagram:'https://www.instagram.com/leh.bnsal/',tiktok:'https://www.tiktok.com/@islammagdy8216',facebook:'https://www.facebook.com/101998085333030'};
-function openBtn(k){return '<a href="'+PU[k]+'" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #2a2a35;background:#16161d;color:inherit;text-decoration:none;font-weight:600;font-size:14px">افتح '+PN[k]+'</a>'}
+var PU={youtube:'https://www.youtube.com/@leh_bnsal',instagram:'https://www.instagram.com/leh.bnsal/',tiktok:'https://www.tiktok.com/@islammagdy8216',facebook:'https://www.facebook.com/101998085333030'};
+var PD={youtube:'youtube://www.youtube.com/@leh_bnsal'};
+function openBtn(k){var w=PU[k],d=PD[k]||'';return '<a href="'+(d||w)+'"'+(d?' data-web="'+w+'"':' target="_blank"')+' rel="noopener" style="display:block;text-align:center;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #2a2a35;background:#16161d;color:inherit;text-decoration:none;font-weight:600;font-size:14px">افتح '+PN[k]+'</a>'}
 function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقدرتش أجيب أرقام المنصات ومفيش نسخة محفوظة.':'بجيب الأرقام...');
  var age=(Date.now()-Date.parse(PL.generated_at))/36e5,old=age>5;
  var h='<h2>المنصات</h2><p class="note">آخر تحديث: '+esc(PL.generated_label)+((PLERR||!navigator.onLine)?' · النت مقطوع أو الملف مش متاح، دي آخر نسخة محفوظة':'')+'</p>'+(old?'<div class="stale" style="margin:8px 0">آخر قراءة من '+Math.floor(age)+' ساعة. الأرقام ممكن تكون قديمة.</div>':'');
@@ -106,6 +107,7 @@ function check(){if(!navigator.onLine){stale(true);return}
  fetch('manifest.webmanifest',{cache:'no-store'}).then(function(r){stale(!r.ok)}).catch(function(){stale(true)})}
 window.addEventListener('online',function(){check();loadPlat()});document.addEventListener('visibilitychange',function(){if(!document.hidden)loadPlat()});setInterval(function(){if(!document.hidden&&!$('shell').hidden)loadPlat()},600000);window.addEventListener('offline',check);
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='rf')refreshNow()});
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[data-web]'):null;if(!a)return;var w=a.getAttribute('data-web');setTimeout(function(){if(!document.hidden)window.open(w,'_blank')},1200)});
 document.addEventListener('change',function(e){if(e.target.id==='imp'&&e.target.files[0])doImport(e.target.files[0])});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){page=b.dataset.p;render();return}var v=e.target.closest('[data-v]');if(v){view=v.dataset.v;render()}});
 $('gf').addEventListener('submit',async function(e){e.preventDefault();var ge=$('ge'),pw=$('pw').value;ge.hidden=true;

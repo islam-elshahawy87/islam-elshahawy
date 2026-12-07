@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-07T12:52:40.005197+02:00",
- "generated_label": "07/12 12:52",
+ "generated_at": "2026-12-07T12:56:05.860474+02:00",
+ "generated_label": "07/12 12:56",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "07/12 12:52",
+   "read_at": "07/12 12:56",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -21,7 +21,7 @@
     {
      "title": "ليه بنخاف من رأي الناس؟ مش عشان احنا ضعيفين | ليه #8",
      "published": "07/12 11:13",
-     "views": 0,
+     "views": 1,
      "likes": 0,
      "comments": 0,
      "engagement": null
@@ -129,7 +129,7 @@
   },
   "tiktok": {
    "status": "ok",
-   "read_at": "07/12 12:48",
+   "read_at": "07/12 12:56",
    "source": "api",
    "followers": 1,
    "likes_total": 36,
@@ -191,11 +191,15 @@
      "comments": 3,
      "url": "https://www.tiktok.com/@islammagdy8216/video/7714080300678106389"
     }
-   ]
+   ],
+   "trend": {
+    "prev": {},
+    "delta": {}
+   }
   },
   "instagram": {
    "status": "ok",
-   "read_at": "07/12 12:49",
+   "read_at": "07/12 12:56",
    "followers": 236,
    "source": "Instagram Graph API — عبر صفحة «ليه» (قراءة مباشرة)",
    "videos": [
@@ -299,7 +303,8 @@
     "likes": null,
     "comments": null,
     "delta": {},
-    "window": "آخر 30 يوم"
+    "window": "آخر 30 يوم",
+    "prev": {}
    },
    "note": "الأرقام من Instagram Graph API: المتابعين وعدد الريلز من الحساب، والمشاهدات/اللايكات/الكومنتات/الوصول لآخر 30 يوم. صافي المتابعين مش متاح من الـAPI — بيتحسب من قراءاتنا اليومية."
   },
@@ -307,7 +312,7 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "07/12 12:52",
+   "read_at": "07/12 12:56",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
@@ -405,7 +410,8 @@
      "views": 3195,
      "followers": 4
     },
-    "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم"
+    "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم",
+    "prev": {}
    },
    "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels."
   }

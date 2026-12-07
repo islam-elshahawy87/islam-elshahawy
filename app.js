@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207g';
+var AV='20261207h';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -151,7 +151,7 @@ $('gf').addEventListener('submit',async function(e){e.preventDefault();var ge=$(
   try{await setup(pw,$('rem').checked);show()}catch(x){ge.textContent='حصلت مشكلة. جرب تاني.';ge.hidden=false}return}
  ge.textContent='كلمة السر غلط.';if(await login(pw,$('rem').checked))show();else ge.hidden=false});
 gateMode();
-function reloadOnce(){try{if(sessionStorage.getItem('swrel')==='1')return;sessionStorage.setItem('swrel','1')}catch(e){}setTimeout(function(){try{sessionStorage.removeItem('swrel')}catch(e){}},8000);try{location.reload()}catch(e){}}
+function reloadOnce(){try{var t=+(sessionStorage.getItem('swrel')||0);if(t&&Date.now()-t<600000)return;sessionStorage.setItem('swrel',String(Date.now()))}catch(e){}try{location.reload()}catch(e){}}
 if('serviceWorker' in navigator)window.addEventListener('load',function(){
  var hadCtrl=!!navigator.serviceWorker.controller,reg=null;
  navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(r){reg=r;try{r.update()}catch(e){}

@@ -2,6 +2,8 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
+var AV='20261207d';
+(function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
 var D=null,page='home',view='cards';
@@ -95,10 +97,11 @@ function render(){if(D.empty){$('app').innerHTML='<div class="fade"><h2>مفيش
 function stale(off){var s=$('stale');if(off&&!D.empty){s.hidden=false;s.textContent='النت مقطوع. دي بيانات قديمة من '+D.generated_label+', مش محدّثة.'}else s.hidden=true}
 function normProj(){if(!D||!D.projects)return;D.projects.forEach(function(p){if(/غير مصنّف|مشاريع تانية/.test(p.name||'')){p.name='أرشيف المهام';p.arch=true}})}
 function refreshNow(){var b=$('rf');if(!b||b.disabled)return;b.disabled=true;var t=b.textContent;b.textContent='بيحدّث…';
+ try{navigator.serviceWorker.getRegistration().then(function(r){if(r){try{r.update()}catch(e){}if(r.waiting)r.waiting.postMessage('skip')}}).catch(function(){})}catch(e){}
  loadPlat().then(function(){render();b.textContent=t;b.disabled=false;var s=$('stamp');
   if(PL)s.textContent='الأرقام: '+PL.generated_label+(D.empty?'':' · البيانات: '+D.generated_label);
   if(PLERR&&!navigator.onLine)s.textContent='النت مقطوع — دي آخر نسخة محفوظة';})}
-function show(){normProj();loadPlat();$('gate').hidden=true;$('shell').hidden=false;$('stamp').textContent=D.empty?'مفيش بيانات':'آخر تحديث للبيانات '+D.generated_label;$('foot').textContent='Islam Elshahawy';render();check();var rb=$('rf');if(rb)rb.addEventListener('click',refreshNow)}
+function show(){normProj();loadPlat();$('gate').hidden=true;$('shell').hidden=false;$('stamp').textContent=D.empty?'مفيش بيانات':'آخر تحديث للبيانات '+D.generated_label;$('foot').textContent='Islam Elshahawy';render();check()}
 function check(){if(!navigator.onLine){stale(true);return}
  fetch('manifest.webmanifest',{cache:'no-store'}).then(function(r){stale(!r.ok)}).catch(function(){stale(true)})}
 window.addEventListener('online',function(){check();loadPlat()});document.addEventListener('visibilitychange',function(){if(!document.hidden)loadPlat()});setInterval(function(){if(!document.hidden&&!$('shell').hidden)loadPlat()},600000);window.addEventListener('offline',check);
@@ -111,6 +114,16 @@ $('gf').addEventListener('submit',async function(e){e.preventDefault();var ge=$(
   try{await setup(pw,$('rem').checked);show()}catch(x){ge.textContent='حصلت مشكلة. جرب تاني.';ge.hidden=false}return}
  ge.textContent='كلمة السر غلط.';if(await login(pw,$('rem').checked))show();else ge.hidden=false});
 gateMode();
-if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})});
+function reloadOnce(){try{if(sessionStorage.getItem('swrel')==='1')return;sessionStorage.setItem('swrel','1')}catch(e){}setTimeout(function(){try{sessionStorage.removeItem('swrel')}catch(e){}},8000);try{location.reload()}catch(e){}}
+if('serviceWorker' in navigator)window.addEventListener('load',function(){
+ var hadCtrl=!!navigator.serviceWorker.controller,reg=null;
+ navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(r){reg=r;try{r.update()}catch(e){}
+  r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)reloadOnce()})});
+  setInterval(function(){if(!document.hidden){try{r.update()}catch(e){}}},300000)
+ }).catch(function(){});
+ navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtrl&&navigator.serviceWorker.controller)reloadOnce()});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&reg){try{reg.update()}catch(e){}}});
+});
+try{fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/CACHE='([^']+)'/);if(m&&m[1].indexOf(AV)<0)reloadOnce()}).catch(function(){})}catch(e){}
 tryStored().then(function(ok){if(ok)show()});
 })();

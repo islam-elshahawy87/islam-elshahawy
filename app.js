@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207u';
+var AV='20261207v';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -174,6 +174,24 @@ async function bkImport(file){
   bkMsg('bkimsg','تم الاسترجاع — رجع '+((D.projects&&D.projects.length)||0)+' مشروع و'+n+' ملف.',true);
  }catch(err){bkMsg('bkimsg','مقدرتش أسترجع: '+(err&&err.message?err.message:'خطأ'),false)}
 }
+async function changeCode(){
+ var o=$('ckOld').value,n1=$('ckNew').value,n2=$('ckNew2').value;
+ if(!o){bkMsg('ckmsg','اكتب الكود القديم.',false);return}
+ if(!n1||n1.length<6){bkMsg('ckmsg','الكود الجديد لازم 6 حروف على الأقل.',false);return}
+ if(n1!==n2){bkMsg('ckmsg','الكودين الجداد مش زي بعض.',false);return}
+ bkMsg('ckmsg','بغيّر الكود...',true);
+ try{
+  var L=JSON.parse(localStorage.getItem(LS));
+  var oldKey=await kdf(o,b64(L.salt),L.it);
+  await dec(oldKey,b64(L.iv),b64(L.ct));
+  SALT=crypto.getRandomValues(new Uint8Array(16));IT=L.it;
+  KEY=await kdf(n1,SALT,IT);
+  await seal(D);
+  if(localStorage.getItem('amrk')){try{localStorage.setItem('amrk',rawStr(await crypto.subtle.exportKey('raw',KEY)))}catch(e){}}
+  $('ckOld').value='';$('ckNew').value='';$('ckNew2').value='';
+  bkMsg('ckmsg','تم تغيير الكود. البيانات والملفات زي ما هي.',true);
+ }catch(err){bkMsg('ckmsg','الكود القديم غلط — مفيش تغيير.',false)}
+}
 function fsz(n){if(n==null)return '—';if(n<1024)return n+' بايت';if(n<1048576){var k=n/1024;return (k<10?k.toFixed(1):Math.round(k))+' كيلوبايت'}return (n/1048576).toFixed(1)+' ميجا'}
 function fBlock(pi){return '<div class="flbox"><div class="flh"><span class="flt">ملفات المشروع</span><button class="tgb fadd" data-fadd="'+pi+'">إضافة ملف</button></div>'
  +'<p class="note fln">الملفات دي محفوظة على الجهاز ده بس — مش بتترفع على أي سيرفر ومش بتتزامن مع أجهزتك التانية.</p>'
@@ -221,6 +239,11 @@ backup:function(){var np=0,nt=0;if(D&&D.projects){np=D.projects.length;D.project
   +'<p class="note">الكود بتاعك هو مفتاح التشفير. لو نسيته مفيش طريقة نرجّع البيانات من غيره — النسخة الاحتياطية هي الطريقة الوحيدة.</p>'
   +'<div class="card"><div class="ttl">تنزيل نسخة احتياطية</div><p class="meta">ملف واحد فيه بياناتك ('+nf(np)+' مشروع · '+nf(nt)+' مهمة) وكل ملفات المشاريع اللي على الجهاز ده.</p><button class="tgb" data-bkexp="1" style="padding:10px 16px">تنزيل النسخة</button><p id="bkmsg" class="note" hidden></p></div>'
   +'<div class="card"><div class="ttl">استرجاع من نسخة احتياطية</div><p class="meta">اختار الملف اللي نزّلته قبل كده — بيرجّع المشاريع والمهام والملفات زي ما كانوا.</p><button class="tgb" data-bkimp="1" style="padding:10px 16px">استرجاع</button><input type="file" id="bkimp" accept=".json,application/json" hidden><p id="bkimsg" class="note" hidden></p></div>'
+  +'<div class="card"><div class="ttl">تغيير الكود</div><p class="meta">الكود القديم، وبعده الكود الجديد مرتين. البيانات والملفات اللي على الجهاز بتفضل زي ما هي.</p>'
+  +'<input id="ckOld" type="password" placeholder="الكود القديم" autocomplete="current-password" style="width:100%;padding:10px;border-radius:10px;border:1px solid #2a2a35;background:#0e0e12;color:inherit;margin-bottom:8px">'
+  +'<input id="ckNew" type="password" placeholder="الكود الجديد" autocomplete="new-password" style="width:100%;padding:10px;border-radius:10px;border:1px solid #2a2a35;background:#0e0e12;color:inherit;margin-bottom:8px">'
+  +'<input id="ckNew2" type="password" placeholder="الكود الجديد تاني" autocomplete="new-password" style="width:100%;padding:10px;border-radius:10px;border:1px solid #2a2a35;background:#0e0e12;color:inherit;margin-bottom:8px">'
+  +'<button class="tgb" data-ckchg="1" style="padding:10px 16px">تغيير الكود</button><p id="ckmsg" class="note" hidden></p></div>'
   +'<p class="note">الملف بيتخزن على جهازك بس. احتفظ بيه في مكان آمن — أي حد معاه الملف يقدر يقرا اللي فيه.</p>'},
  home:function(){var c=counts(),pr=D.projects.filter(function(p){return p.total&&!p.arch});
  return '<h2>نظرة عامة</h2><div class="grid">'+stat(pr.length,'مشاريع')+stat(c.all,'مهام مسجّلة')+stat(c.open,'مفتوحة')+stat(c.done,'خلصت')+stat(D.followups.length,'مستنية ردك')+stat(D.stale.length,'من غير حركة 48 ساعة+')+'</div><p class="note">'+esc(D.source)+'</p>'
@@ -287,7 +310,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e
 document.addEventListener('change',function(e){if(e.target.id==='imp'&&e.target.files[0])doImport(e.target.files[0])});
 document.addEventListener('click',function(e){if(!e.target.closest)return;
  var x=e.target.closest('[data-bkexp]');if(x){bkExport();return}
- var y=e.target.closest('[data-bkimp]');if(y){var i=document.getElementById('bkimp');if(i){i.value='';i.click()}return}});
+ var y=e.target.closest('[data-bkimp]');if(y){var i=document.getElementById('bkimp');if(i){i.value='';i.click()}return}
+ var z=e.target.closest('[data-ckchg]');if(z){changeCode();return}});
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='bkimp'&&e.target.files[0])bkImport(e.target.files[0])});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){page=b.dataset.p;render();return}var v=e.target.closest('[data-v]');if(v){view=v.dataset.v;render()}});
 $('gf').addEventListener('submit',async function(e){e.preventDefault();var ge=$('ge'),pw=$('pw').value;ge.hidden=true;

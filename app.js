@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207v';
+var AV='20261207w';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -37,8 +37,22 @@ async function tryStored(){var s=localStorage.getItem('amrk'),l=localStorage.get
 function gateMode(){MODE=localStorage.getItem(LS)?'login':'setup';var s=MODE==='setup';$('pw2').hidden=!s;$('gsub').textContent=s?'حدد كود تدخل بيه. 6 حروف على الأقل. مفيش حد هيعرفه غيرك.':'ادخل الكود.';$('gbtn').textContent=s?'حفظ الكود ودخول':'دخول';$('pw').setAttribute('autocomplete',s?'new-password':'current-password')}
 function valid(j){return j&&j.app&&Array.isArray(j.projects)&&j.week&&j.totals&&Array.isArray(j.activity)&&Array.isArray(j.followups)&&Array.isArray(j.stale)&&Array.isArray(j.ideas)&&Array.isArray(j.smart)}
 async function doImport(file){var m=$('imsg');m.hidden=false;m.className='note';m.textContent='بقرا الملف...';
- try{var j=JSON.parse(await file.text());if(!valid(j))throw 0;D=j;await seal(D);show()}catch(e){m.className='err';m.textContent='الملف مش صالح. اختار ملف البيانات اللي اتسلمك.'}}
-function importBox(){return '<div class="card"><div class="ttl">حمّل ملف البيانات</div><p class="meta">اختار الملف من جهازك. هيتشفّر بالكود بتاعك ويتخزن في المتصفح ده بس.</p><input type="file" id="imp" accept=".json,application/json"><p id="imsg" class="note" hidden></p></div>'}
+ try{
+  var j=JSON.parse(await file.text());
+  if(j&&j.kind==='backup'&&j.data){
+   if(!valid(j.data))throw 0;
+   D=j.data;await seal(D);
+   var n=0,i;
+   if(j.files&&j.files.length){for(i=0;i<j.files.length;i++){var bf=j.files[i];
+    var bb=b64Blob(bf.b64,bf.type);
+    await fAdd({id:bf.id||('f'+Date.now()+Math.random().toString(36).slice(2,8)),proj:bf.proj,name:bf.name,size:bf.size||bb.size,type:bf.type||'',at:bf.at||Date.now(),blob:bb});n++}}
+   show();
+   if(m){m.className='note';m.textContent='تم استرجاع النسخة — '+((D.projects&&D.projects.length)||0)+' مشروع و'+n+' ملف.'}
+   return;
+  }
+  if(!valid(j))throw 0;D=j;await seal(D);show()
+ }catch(e){m.className='err';m.textContent='الملف مش صالح. اختار ملف البيانات أو النسخة الاحتياطية.'}}
+function importBox(){return '<div class="card"><div class="ttl">حمّل ملف البيانات أو النسخة الاحتياطية</div><p class="meta">اختار الملف من جهازك (ملف البيانات أو النسخة الاحتياطية اللي نزّلتها من تاب «نسخة احتياطية»). هيتشفّر بالكود بتاعك ويتخزن في المتصفح ده بس، وملفات المشاريع ترجع معاه.</p><input type="file" id="imp" accept=".json,application/json"><p id="imsg" class="note" hidden></p></div>'}
 var PAGES=[['home','◎','نظرة عامة'],['plat','▣','المنصات'],['smart','✓','مهام'],['forget','!','ممكن تنساها'],['proj','▦','مشاريع'],['follow','↺','متابعات'],['ideas','✦','أفكار'],['log','≡','النشاط'],['week','▤','الأسبوع'],['backup','⤓','نسخة احتياطية']];
 function counts(){var t={open:0,done:0,canc:0,all:0};D.projects.forEach(function(p){p.tasks.forEach(function(k){t.all++;if(k.status==='open')t.open++;else if(k.status==='completed')t.done++;else t.canc++})});return t}
 function empty(m){return '<div class="empty">'+esc(m)+'</div>'}

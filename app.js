@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207f';
+var AV='20261207g';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -30,7 +30,13 @@ function importBox(){return '<div class="card"><div class="ttl">حمّل ملف 
 var PAGES=[['home','◎','نظرة عامة'],['plat','▣','المنصات'],['smart','✓','مهام'],['forget','!','ممكن تنساها'],['proj','▦','مشاريع'],['follow','↺','متابعات'],['ideas','✦','أفكار'],['log','≡','النشاط'],['week','▤','الأسبوع']];
 function counts(){var t={open:0,done:0,canc:0,all:0};D.projects.forEach(function(p){p.tasks.forEach(function(k){t.all++;if(k.status==='open')t.open++;else if(k.status==='completed')t.done++;else t.canc++})});return t}
 function empty(m){return '<div class="empty">'+esc(m)+'</div>'}
-function stat(n,l){return '<div class="stat"><b>'+n+'</b><span>'+esc(l)+'</span></div>'}
+function trBadge(tr){if(!tr)return '';var p=tr.pct,d=tr.delta,t='';
+ if(p!=null&&Math.abs(p)>=1&&Math.abs(p)<=999){t=(p>0?'\u25b2 +':'\u25bc ')+p+'%'}
+ else if(d!=null&&d!==0){t=(d>0?'\u25b2 +':'\u25bc -')+nf(Math.abs(d))+(tr.prev!=null?' من '+nf(tr.prev):'')}
+ else if(p===0){t='= 0%'}
+ if(!t)return '';var up=t.charAt(0)==='\u25b2';
+ return '<span style="font-size:11px;font-weight:600;margin-top:3px;display:block;color:'+(up?'#7ee2a8':'#ff9b9b')+'">'+t+'</span>'}
+function stat(n,l,tr){return '<div class="stat"><b>'+n+'</b><span>'+esc(l)+'</span>'+trBadge(tr)+'</div>'}
 function badge(s){return s==='open'?'<span class="badge b-open">مفتوحة</span>':s==='completed'?'<span class="badge b-done">خلصت</span>':'<span class="badge">ملغية</span>'}
 function saveLocal(){if(!KEY)return;seal(D).catch(function(){})}
 function reCount(){D.projects.forEach(function(p){var o=0,d=0,c=0;p.tasks.forEach(function(k){if(k.status==='open')o++;else if(k.status==='completed')d++;else c++});p.total=p.tasks.length;p.open=o;p.done=d;p.canceled=c})}
@@ -75,11 +81,13 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
   if(p.status==='failed'||p.status==='not_collected'){h+='<div class="meta">'+esc(p.note||'')+'</div></div>';return}
   var vs=p.videos||[],tv=vs.length?sumOf(vs,'views'):null,tc=vs.length?sumOf(vs,'comments'):null,tl=vs.length?sumOf(vs,'likes'):null;
   var likes=k==='tiktok'?p.likes_total:tl;
+  var T=p.trend||{},PR=T.prev||{},DL=T.delta||{};
+  function mt(pk,prevk){if(T[pk]==null&&DL[pk]==null)return null;return {pct:T[pk],delta:DL[pk],prev:PR[prevk]}}
   var xtra='';
   if(k==='facebook'){var tt=p.totals||{},nfv=tt.net_followers_30d;
-   xtra=stat(nf(tt.engagement_30d),'تفاعل (30 يوم)')+stat(nfv==null?'—':(nfv>0?'+':'')+nf(nfv),'صافي المتابعين (30 يوم)');}
-  h+='<div class="grid" style="margin-top:10px">'+(p.followers==null&&p.followers_display?stat(esc(p.followers_display),'متابعين (تقريبي)'):stat(nf(p.followers),'متابعين'))+stat(nf(tv),(vs.length?'مشاهدات (مجموع '+vs.length+' فيديو)':'مشاهدات'))+stat(nf(likes),k==='tiktok'?'لايكات الحساب':'لايكات')+stat(nf(tc),'كومنتات')+xtra+'</div>';
-  h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+openBtn(k)+'</div>'});
+   xtra=stat(nf(tt.engagement_30d),'تفاعل (30 يوم)',mt('engagement','engagement_30d'))+stat(nfv==null?'—':(nfv>0?'+':'')+nf(nfv),'صافي المتابعين (30 يوم)');}
+  h+='<div class="grid" style="margin-top:10px">'+(p.followers==null&&p.followers_display?stat(esc(p.followers_display),'متابعين (تقريبي)',mt('followers','followers')):stat(nf(p.followers),'متابعين',mt('followers','followers')))+stat(nf(tv),(vs.length?'مشاهدات (مجموع '+vs.length+' فيديو)':'مشاهدات'),mt('views','views_30d'))+stat(nf(likes),k==='tiktok'?'لايكات الحساب':'لايكات',mt('likes','likes_30d'))+stat(nf(tc),'كومنتات',mt('comments','comments_30d'))+xtra+'</div>';
+  h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+(T.window?'<p class="note">'+esc(T.window)+'</p>':'')+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+openBtn(k)+'</div>'});
  return h+'<p class="note">"—" معناها الرقم مش متاح من المصدر. مفيش أي رقم متقدّر.</p>'}
 var R={
 plat:platCards,

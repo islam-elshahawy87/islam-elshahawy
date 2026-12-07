@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207i';
+var AV='20261207j';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -85,22 +85,20 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
   function mt(pk,prevk){if(T[pk]==null&&DL[pk]==null)return null;return {pct:T[pk],delta:DL[pk],prev:PR[prevk]}}
   var W30='آخر 30 يوم',WT='إجمالي',WN='دلوقتي',g='';
   var fol=(p.followers==null&&p.followers_display)?stat(esc(p.followers_display),'متابعين (تقريبي)',null,WN):stat(nf(p.followers),'متابعين',null,WN);
-  if(k==='youtube'){g=fol
-   +stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)
+  if(k==='youtube'){g=stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)+fol
    +stat(nf(tt.likes_30d),'لايكات',mt('likes','likes_30d'),W30)
    +stat(nf(tt.comments_30d),'كومنتات',mt('comments','comments_30d'),W30);}
-  else if(k==='facebook'){var nfv=tt.net_followers_30d;g=fol
-   +stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)
+  else if(k==='facebook'){var nfv=tt.net_followers_30d;g=stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)+fol
    +stat(nf(tt.engagement_30d),'تفاعل',mt('engagement','engagement_30d'),W30)
    +stat(nfv==null?'—':(nfv>0?'+':'')+nf(nfv),'صافي المتابعين',null,W30)
-   +stat(vs.length?nf(sumOf(vs,'comments')):'—','كومنتات الريلز',null,WT);}
-  else{var tv2=vs.length?sumOf(vs,'views'):null;var lk=k==='tiktok'?p.likes_total:(vs.length?sumOf(vs,'likes'):null);g=fol
-   +stat(nf(tv2),'مشاهدات'+(vs.length?' ('+vs.length+' فيديو)':''),null,WT)
+   +stat(vs.length?nf(vs.length):'—','ريلز',null,WT)
+   +'<div class="stat"><span class="lb">كومنتات الريلز: '+(vs.length?nf(sumOf(vs,'comments')):'—')+'</span><span class="win">'+WT+'</span></div>';}
+  else{var tv2=vs.length?sumOf(vs,'views'):null;var lk=k==='tiktok'?p.likes_total:(vs.length?sumOf(vs,'likes'):null);g=stat(nf(tv2),'مشاهدات'+(vs.length?' ('+vs.length+' فيديو)':''),null,WT)+fol
    +stat(nf(lk),k==='tiktok'?'لايكات الحساب':'لايكات',null,WT)
    +stat('—','كومنتات',null,WT);}
   h+='<div class="grid" style="margin-top:10px">'+g+'</div>';
   if(k==='youtube'&&tt.channel_views!=null)h+='<p class="note">إجمالي مشاهدات القناة: '+nf(tt.channel_views)+(tt.video_count!=null?' · عدد الفيديوهات: '+nf(tt.video_count):'')+'</p>';
-  h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+(T.window?'<p class="note">'+esc(T.window)+'</p>':'')+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+openBtn(k)+'</div>'});
+  h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+((T.window&&(k==='youtube'||k==='facebook'))?'<p class="note">'+esc(T.window)+'</p>':'')+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+openBtn(k)+'</div>'});
  return h+'<p class="note">"—" معناها الرقم مش متاح من المصدر. مفيش أي رقم متقدّر.</p>'}
 var R={
 plat:platCards,

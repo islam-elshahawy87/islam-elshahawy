@@ -44,7 +44,10 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
   if(p.status==='failed'||p.status==='not_collected'){h+='<div class="meta">'+esc(p.note||'')+'</div></div>';return}
   var vs=p.videos||[],tv=vs.length?sumOf(vs,'views'):null,tc=vs.length?sumOf(vs,'comments'):null,tl=vs.length?sumOf(vs,'likes'):null;
   var likes=k==='tiktok'?p.likes_total:tl;
-  h+='<div class="grid" style="margin-top:10px">'+(p.followers==null&&p.followers_display?stat(esc(p.followers_display),'متابعين (تقريبي)'):stat(nf(p.followers),'متابعين'))+stat(nf(tv),(vs.length?'مشاهدات (مجموع '+vs.length+' فيديو)':'مشاهدات'))+stat(nf(likes),k==='tiktok'?'لايكات الحساب':'لايكات')+stat(nf(tc),'كومنتات')+'</div>';
+  var xtra='';
+  if(k==='facebook'){var tt=p.totals||{},nfv=tt.net_followers_30d;
+   xtra=stat(nf(tt.engagement_30d),'تفاعل (30 يوم)')+stat(nfv==null?'—':(nfv>0?'+':'')+nf(nfv),'صافي المتابعين (30 يوم)');}
+  h+='<div class="grid" style="margin-top:10px">'+(p.followers==null&&p.followers_display?stat(esc(p.followers_display),'متابعين (تقريبي)'):stat(nf(p.followers),'متابعين'))+stat(nf(tv),(vs.length?'مشاهدات (مجموع '+vs.length+' فيديو)':'مشاهدات'))+stat(nf(likes),k==='tiktok'?'لايكات الحساب':'لايكات')+stat(nf(tc),'كومنتات')+xtra+'</div>';
   h+=(vs.length?'<details><summary class="meta" style="margin-top:8px">كل فيديو على حدة</summary>':'<details hidden>')+vs.map(function(v){return '<div class="task"><span class="dot"></span><span style="flex:1">'+esc(v.title||v.id)+(v.published?'<div class="meta">'+esc(v.published)+'</div>':'')+'</span><span class="age" style="text-align:left">'+nf(v.views)+' مشاهدة'+(v.likes!==undefined||v.comments!==undefined?'<br>'+nf(v.likes)+' لايك · '+nf(v.comments)+' كومنت':'')+'</span></div>'}).join('')+'</details>'+(p.note||p.likes_note?'<p class="note">'+esc(p.note||p.likes_note)+'</p>':'')+'</div>'});
  return h+'<p class="note">"—" معناها الرقم مش متاح من المصدر. مفيش أي رقم متقدّر.</p>'}
 var R={

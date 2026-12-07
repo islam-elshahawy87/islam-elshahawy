@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-07T19:01:50.636913+02:00",
- "generated_label": "07/12 19:01",
+ "generated_at": "2026-12-07T19:08:48.238633+02:00",
+ "generated_label": "07/12 19:08",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
@@ -350,7 +350,7 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "07/12 19:01",
+   "read_at": "07/12 19:08",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
@@ -427,17 +427,13 @@
     }
    ],
    "totals": {
-    "views_30d": 3213,
+    "views_30d": 3214,
     "watch_time": "3 ساعة 1 دقيقة",
     "followers_exact": 5565,
     "engagement_30d": 61,
-    "net_followers_30d": 4,
-    "prev": {
-     "views_30d": 14,
-     "engagement_30d": 0,
-     "followers": 5561
-    }
+    "net_followers_30d": 4
    },
+   "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels.",
    "trend": {
     "views": 22850,
     "engagement": null,
@@ -460,8 +456,7 @@
     },
     "net": 0,
     "count": 0
-   },
-   "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels."
+   }
   }
  }
 }

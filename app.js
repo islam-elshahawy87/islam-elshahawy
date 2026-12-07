@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207s';
+var AV='20261207t';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
@@ -99,26 +99,26 @@ function platCards(){if(!PL)return '<h2>المنصات</h2>'+empty(PLERR?'مقد
   var W30='آخر 30 يوم',WT='إجمالي',WN='دلوقتي',NAW='مش متاح',DASH='—',g='';
   var cnt=(tt.video_count!=null)?tt.video_count:(vs.length||null);
   function folCard(){return (p.followers==null&&p.followers_display)?stat(esc(p.followers_display),'متابعين (تقريبي)',mt('followers','followers'),WN):stat(nf(p.followers),'متابعين',mt('followers','followers'),WN)}
-  function cmtCard(v,lbl,win){return '<div class="stat"><span class="lb">'+esc(lbl)+': '+(v==null?DASH:nf(v))+'</span><span class="win">'+esc(win)+'</span></div>'}
+  function cmtCard(v,lbl,win,tr){return '<div class="stat"><span class="lb">'+esc(lbl)+': '+(v==null?DASH:nf(v))+'</span><span class="win">'+esc(win)+'</span>'+trBadge(tr)+'</div>'}
   if(k==='youtube'){g=stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)+folCard()
    +stat(nf(tt.likes_30d),'لايكات',mt('likes','likes_30d'),W30)
-   +stat(tt.subs_gained_30d==null?DASH:nf(tt.subs_gained_30d),'مشتركين جداد',null,W30)
-   +stat(cnt==null?DASH:nf(cnt),'فيديو',null,WT)
-   +cmtCard(tt.comments_30d,'كومنتات',W30);}
+   +stat(tt.subs_gained_30d==null?DASH:nf(tt.subs_gained_30d),'مشتركين جداد',mt('net','net'),W30)
+   +stat(cnt==null?DASH:nf(cnt),'فيديو',mt('count','count'),WT)
+   +cmtCard(tt.comments_30d,'كومنتات',W30,mt('comments','comments'));}
   else if(k==='facebook'){var nfv=tt.net_followers_30d;g=stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)+folCard()
    +stat(nf(tt.engagement_30d),'تفاعل',mt('engagement','engagement_30d'),W30)
-   +stat(nfv==null?DASH:(nfv>0?'+':'')+nf(nfv),'صافي المتابعين',null,W30)
-   +stat(vs.length?nf(vs.length):DASH,'ريلز',null,WT)
-   +cmtCard(vs.length?sumOf(vs,'comments'):null,'كومنتات الريلز',WT);}
+   +stat(nfv==null?DASH:(nfv>0?'+':'')+nf(nfv),'صافي المتابعين',mt('net','net'),W30)
+   +stat(vs.length?nf(vs.length):DASH,'ريلز',mt('count','count'),WT)
+   +cmtCard(vs.length?sumOf(vs,'comments'):null,'كومنتات الريلز',WT,mt('comments','comments'));}
   else if(k==='instagram'){g=stat(nf(tt.views_30d),'مشاهدات',mt('views','views_30d'),W30)+folCard()
    +stat(nf(tt.likes_30d),'لايكات',mt('likes','likes_30d'),W30)
-   +stat(DASH,'صافي المتابعين',null,NAW)
-   +stat(cnt==null?DASH:nf(cnt),'ريلز',null,WT)
-   +cmtCard(tt.comments_30d,'كومنتات',W30);}
+   +stat(DASH,'صافي المتابعين',mt('net','net'),NAW)
+   +stat(cnt==null?DASH:nf(cnt),'ريلز',mt('count','count'),WT)
+   +cmtCard(tt.comments_30d,'كومنتات',W30,mt('comments','comments'));}
   else{var tv2=vs.length?sumOf(vs,'views'):null;var lk=k==='tiktok'?p.likes_total:(vs.length?sumOf(vs,'likes'):null);g=stat(nf(tv2),'مشاهدات'+(vs.length?' ('+vs.length+' فيديو)':''),mt('views','views_30d'),WT)+folCard()
    +stat(nf(lk),k==='tiktok'?'لايكات الحساب':'لايكات',mt('likes','likes_30d'),WT)
-   +stat(DASH,'صافي المتابعين',null,NAW)
-   +stat(cnt==null?DASH:nf(cnt),k==='instagram'?'ريلز':'فيديو',null,WT)
+   +stat(DASH,'صافي المتابعين',mt('net','net'),NAW)
+   +stat(cnt==null?DASH:nf(cnt),k==='instagram'?'ريلز':'فيديو',mt('count','count'),WT)
    +cmtCard(null,'كومنتات',NAW);}
   h+='<div class="grid" style="margin-top:10px">'+g+'</div>';
   if(k==='instagram'&&tt.lifetime_views!=null)h+='<p class="note">إجمالي مشاهدات الـ'+(vs.length||'')+' ريلز: '+nf(tt.lifetime_views)+'</p>';

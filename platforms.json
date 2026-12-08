@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-08T12:12:24.071726+02:00",
- "generated_label": "08/12 12:12",
+ "generated_at": "2026-12-08T12:24:03.846106+02:00",
+ "generated_label": "08/12 12:24",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "08/12 12:12",
+   "read_at": "08/12 12:24",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -87,14 +87,14 @@
    },
    "note": "الأرقام من YouTube API: المشتركين وإجمالي المشاهدات من channels، ومشاهدات/لايكات/كومنتات كل فيديو من videos، وأرقام آخر 30 يوم من Analytics API. إجمالي مشاهدات القناة هو رقم يوتيوب نفسه، وبيتراجع لتحت أحيانًا لما يوتيوب بيراجع المشاهدات، فالنزول البسيط في الرقم مش خطأ في القراءة.",
    "totals_asof": {
-    "views_30d": "08/12 12:12",
-    "watch_minutes_30d": "08/12 12:12",
-    "likes_30d": "08/12 12:12",
-    "comments_30d": "08/12 12:12",
-    "subs_gained_30d": "08/12 12:12",
-    "subs_lost_30d": "08/12 12:12",
-    "channel_views": "08/12 12:12",
-    "video_count": "08/12 12:12"
+    "views_30d": "08/12 12:24",
+    "watch_minutes_30d": "08/12 12:24",
+    "likes_30d": "08/12 12:24",
+    "comments_30d": "08/12 12:24",
+    "subs_gained_30d": "08/12 12:24",
+    "subs_lost_30d": "08/12 12:24",
+    "channel_views": "08/12 12:24",
+    "video_count": "08/12 12:24"
    },
    "stale": [],
    "partial": false,
@@ -355,7 +355,7 @@
    "status": "ok",
    "followers": 5566,
    "followers_display": "5.6K",
-   "read_at": "08/12 12:12",
+   "read_at": "08/12 12:24",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
@@ -439,13 +439,13 @@
     "net_followers_30d": 5
    },
    "totals_asof": {
-    "views_30d": "08/12 12:12",
-    "engagement_30d": "08/12 12:12",
-    "net_followers_30d": "08/12 12:12",
-    "followers": "08/12 12:12",
-    "watch_time": "08/12 12:12"
+    "views_30d": "08/12 12:24",
+    "engagement_30d": "08/12 12:24",
+    "net_followers_30d": "08/12 12:24",
+    "followers": "08/12 12:24",
+    "watch_time": "08/12 12:24"
    },
-   "followers_asof": "08/12 12:12",
+   "followers_asof": "08/12 12:24",
    "stale": [],
    "partial": false,
    "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels.",

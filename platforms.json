@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-08T02:01:05.531398+02:00",
- "generated_label": "08/12 02:01",
+ "generated_at": "2026-12-08T02:12:12.016241+02:00",
+ "generated_label": "08/12 02:12",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "08/12 02:01",
+   "read_at": "08/12 02:12",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -113,7 +113,7 @@
   },
   "tiktok": {
    "status": "ok",
-   "read_at": "08/12 01:12",
+   "read_at": "08/12 02:12",
    "source": "screen read (tiktok.com profile)",
    "followers": 1,
    "likes_total": 36,
@@ -203,7 +203,7 @@
   },
   "instagram": {
    "status": "ok",
-   "read_at": "08/12 01:12",
+   "read_at": "08/12 02:12",
    "followers": 236,
    "source": "Instagram Graph API — عبر صفحة «ليه» (قراءة مباشرة)",
    "videos": [
@@ -328,13 +328,13 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "08/12 02:01",
+   "read_at": "08/12 02:12",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
      "title": "بتشتري حاجة وبعدين تتركن؟ السبب مش إنك مبذر.",
      "published": "06/12 21:30",
-     "views": 102,
+     "views": 103,
      "comments": 0,
      "likes": null,
      "engagement": null
@@ -342,7 +342,7 @@
     {
      "title": "بتشتري حاجة وبعدين تتركن؟ السبب مش إنك مبذر.",
      "published": "06/12 21:28",
-     "views": 137,
+     "views": 139,
      "comments": 0,
      "likes": null,
      "engagement": null
@@ -366,7 +366,7 @@
     {
      "title": "ليه صوتنا بيبان غريب في التسجيل؟",
      "published": "03/12 20:49",
-     "views": 257,
+     "views": 258,
      "comments": 0,
      "likes": null,
      "engagement": null

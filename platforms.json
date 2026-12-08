@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-08T02:16:45.050797+02:00",
- "generated_label": "08/12 02:16",
+ "generated_at": "2026-12-08T02:32:49.813646+02:00",
+ "generated_label": "08/12 02:32",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "08/12 02:16",
+   "read_at": "08/12 02:32",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -76,7 +76,7 @@
     }
    ],
    "totals": {
-    "views_30d": 959,
+    "views_30d": 958,
     "watch_minutes_30d": 165,
     "likes_30d": 13,
     "comments_30d": 0,
@@ -328,13 +328,13 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "08/12 02:16",
+   "read_at": "08/12 02:32",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
      "title": "بتشتري حاجة وبعدين تتركن؟ السبب مش إنك مبذر.",
      "published": "06/12 21:30",
-     "views": 103,
+     "views": 104,
      "comments": 0,
      "likes": null,
      "engagement": null

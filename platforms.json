@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-08T09:57:04.464956+02:00",
- "generated_label": "08/12 09:57",
+ "generated_at": "2026-12-08T10:14:31.122557+02:00",
+ "generated_label": "08/12 10:14",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "08/12 09:57",
+   "read_at": "08/12 10:14",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -87,14 +87,14 @@
    },
    "note": "الأرقام من YouTube API: المشتركين وإجمالي المشاهدات من channels، ومشاهدات/لايكات/كومنتات كل فيديو من videos، وأرقام آخر 30 يوم من Analytics API. إجمالي مشاهدات القناة هو رقم يوتيوب نفسه، وبيتراجع لتحت أحيانًا لما يوتيوب بيراجع المشاهدات، فالنزول البسيط في الرقم مش خطأ في القراءة.",
    "totals_asof": {
-    "views_30d": "08/12 09:57",
-    "watch_minutes_30d": "08/12 09:57",
-    "likes_30d": "08/12 09:57",
-    "comments_30d": "08/12 09:57",
-    "subs_gained_30d": "08/12 09:57",
-    "subs_lost_30d": "08/12 09:57",
-    "channel_views": "08/12 09:57",
-    "video_count": "08/12 09:57"
+    "views_30d": "08/12 10:14",
+    "watch_minutes_30d": "08/12 10:14",
+    "likes_30d": "08/12 10:14",
+    "comments_30d": "08/12 10:14",
+    "subs_gained_30d": "08/12 10:14",
+    "subs_lost_30d": "08/12 10:14",
+    "channel_views": "08/12 10:14",
+    "video_count": "08/12 10:14"
    },
    "stale": [],
    "partial": false,
@@ -125,7 +125,7 @@
   },
   "tiktok": {
    "status": "ok",
-   "read_at": "08/12 09:12",
+   "read_at": "08/12 10:14",
    "source": "screen read (tiktok.com profile)",
    "followers": 1,
    "likes_total": 36,
@@ -214,8 +214,8 @@
    "note": "أرقام البروفايل (المتابعين واللايكات وعدد الفيديوهات) من قراءة شاشة بروفايل تيك توك. مشاهدات/لايكات/كومنتات الفيديوهات من آخر قراءة API في 07/12 19:01."
   },
   "instagram": {
-   "status": "ok",
-   "read_at": "08/12 09:12",
+   "status": "partial",
+   "read_at": "08/12 10:14",
    "followers": 236,
    "source": "Instagram Graph API — عبر صفحة «ليه» (قراءة مباشرة)",
    "videos": [
@@ -302,10 +302,10 @@
     }
    ],
    "totals": {
-    "views_30d": 230,
+    "views_30d": 29,
     "likes_30d": 5,
     "comments_30d": 0,
-    "reach_30d": 220,
+    "reach_30d": 29,
     "accounts_engaged_30d": 4,
     "total_interactions_30d": 5,
     "saves_30d": 0,
@@ -334,28 +334,32 @@
     "followers": 0,
     "count": 0
    },
-   "note": "الأرقام من Instagram Graph API: المتابعين وعدد الريلز من الحساب، والمشاهدات/اللايكات/الكومنتات/الوصول لآخر 30 يوم. صافي المتابعين مش متاح من الـAPI — بيتحسب من قراءاتنا اليومية.",
+   "note": "أرقام مش مقروءة دلوقتي: likes_30d, accounts_engaged_30d, total_interactions_30d — دي آخر قراءة ناجحة. الأرقام من Instagram Graph API: المتابعين وعدد الريلز من الحساب، والمشاهدات/اللايكات/الكومنتات/الوصول لآخر 30 يوم. صافي المتابعين مش متاح من الـAPI — بيتحسب من قراءاتنا اليومية.",
    "totals_asof": {
-    "views_30d": "08/12 09:12",
+    "views_30d": "08/12 10:14",
     "likes_30d": "08/12 09:12",
-    "comments_30d": "08/12 09:12",
-    "reach_30d": "08/12 09:12",
+    "comments_30d": "08/12 10:14",
+    "reach_30d": "08/12 10:14",
     "accounts_engaged_30d": "08/12 09:12",
     "total_interactions_30d": "08/12 09:12",
-    "saves_30d": "08/12 09:12",
-    "shares_30d": "08/12 09:12",
-    "media_count": "08/12 09:12",
+    "saves_30d": "08/12 10:14",
+    "shares_30d": "08/12 10:14",
+    "media_count": "08/12 10:14",
     "net_followers_30d": "08/12 02:12",
-    "lifetime_views": "08/12 09:12"
+    "lifetime_views": "08/12 10:14"
    },
-   "stale": [],
-   "partial": false
+   "stale": [
+    "likes_30d",
+    "accounts_engaged_30d",
+    "total_interactions_30d"
+   ],
+   "partial": true
   },
   "facebook": {
    "status": "ok",
    "followers": 5566,
    "followers_display": "5.6K",
-   "read_at": "08/12 09:57",
+   "read_at": "08/12 10:14",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
@@ -385,7 +389,7 @@
     {
      "title": "ليه بنخاف من رأي الناس؟",
      "published": "04/12 20:40",
-     "views": 1232,
+     "views": 1233,
      "comments": 0,
      "likes": null,
      "engagement": null
@@ -432,20 +436,20 @@
     }
    ],
    "totals": {
-    "views_30d": 3214,
-    "watch_time": "3 ساعة 1 دقيقة",
+    "views_30d": 3232,
+    "watch_time": "3 ساعة 2 دقيقة",
     "followers_exact": 5566,
     "engagement_30d": 61,
-    "net_followers_30d": 4
+    "net_followers_30d": 5
    },
    "totals_asof": {
-    "views_30d": "08/12 09:57",
-    "engagement_30d": "08/12 09:57",
-    "net_followers_30d": "08/12 09:57",
-    "followers": "08/12 09:57",
-    "watch_time": "08/12 09:57"
+    "views_30d": "08/12 10:14",
+    "engagement_30d": "08/12 10:14",
+    "net_followers_30d": "08/12 10:14",
+    "followers": "08/12 10:14",
+    "watch_time": "08/12 10:14"
    },
-   "followers_asof": "08/12 09:57",
+   "followers_asof": "08/12 10:14",
    "stale": [],
    "partial": false,
    "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels.",

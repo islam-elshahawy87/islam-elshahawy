@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-08T02:00:54.921050+02:00",
- "generated_label": "08/12 02:00",
+ "generated_at": "2026-12-08T02:01:05.531398+02:00",
+ "generated_label": "08/12 02:01",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "08/12 02:00",
+   "read_at": "08/12 02:01",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -328,7 +328,7 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "08/12 02:00",
+   "read_at": "08/12 02:01",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
@@ -408,8 +408,8 @@
     "views_30d": 3214,
     "watch_time": "3 ساعة 1 دقيقة",
     "followers_exact": 5565,
-    "engagement_30d": 0,
-    "net_followers_30d": null
+    "engagement_30d": 61,
+    "net_followers_30d": 4
    },
    "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels.",
    "trend": {

@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T02:49:05.077309+02:00",
- "generated_label": "08/12 02:49",
+ "generated_at": "2026-12-08T02:58:12.045734+02:00",
+ "generated_label": "08/12 02:58",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
@@ -340,7 +340,7 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "08/12 02:49",
+   "read_at": "08/12 02:58",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
@@ -423,6 +423,16 @@
     "engagement_30d": 61,
     "net_followers_30d": 4
    },
+   "totals_asof": {
+    "views_30d": "08/12 02:58",
+    "engagement_30d": "08/12 02:58",
+    "net_followers_30d": "08/12 02:58",
+    "followers": "08/12 02:58",
+    "watch_time": "08/12 02:58"
+   },
+   "followers_asof": "08/12 02:58",
+   "stale": [],
+   "partial": false,
    "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels.",
    "trend": {
     "views": 22850,

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T17:26:23.911323+02:00",
+ "generated_at": "2026-12-08T17:26:35.389438+02:00",
  "generated_label": "08/12 17:26",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
@@ -352,7 +352,7 @@
    "partial": false
   },
   "facebook": {
-   "status": "ok",
+   "status": "partial",
    "followers": 5566,
    "followers_display": "5.6K",
    "read_at": "08/12 17:13",
@@ -447,8 +447,8 @@
    },
    "followers_asof": "08/12 17:13",
    "stale": [],
-   "partial": false,
-   "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels.",
+   "partial": true,
+   "note": "القراءة من المصدر فشلت دلوقتي — دي آخر أرقام مقروءة. الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels.",
    "trend": {
     "views": 22850,
     "engagement": null,

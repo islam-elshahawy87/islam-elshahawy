@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-08T05:12:57.772785+02:00",
- "generated_label": "08/12 05:12",
+ "generated_at": "2026-12-08T05:16:58.533786+02:00",
+ "generated_label": "08/12 05:16",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "08/12 05:13",
+   "read_at": "08/12 05:17",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -87,14 +87,14 @@
    },
    "note": "الأرقام من YouTube API: المشتركين وإجمالي المشاهدات من channels، ومشاهدات/لايكات/كومنتات كل فيديو من videos، وأرقام آخر 30 يوم من Analytics API.",
    "totals_asof": {
-    "views_30d": "08/12 05:13",
-    "watch_minutes_30d": "08/12 05:13",
-    "likes_30d": "08/12 05:13",
-    "comments_30d": "08/12 05:13",
-    "subs_gained_30d": "08/12 05:13",
-    "subs_lost_30d": "08/12 05:13",
-    "channel_views": "08/12 05:13",
-    "video_count": "08/12 05:13"
+    "views_30d": "08/12 05:17",
+    "watch_minutes_30d": "08/12 05:17",
+    "likes_30d": "08/12 05:17",
+    "comments_30d": "08/12 05:17",
+    "subs_gained_30d": "08/12 05:17",
+    "subs_lost_30d": "08/12 05:17",
+    "channel_views": "08/12 05:17",
+    "video_count": "08/12 05:17"
    },
    "stale": [],
    "partial": false,
@@ -125,7 +125,7 @@
   },
   "tiktok": {
    "status": "ok",
-   "read_at": "08/12 05:12",
+   "read_at": "08/12 04:12",
    "source": "screen read (tiktok.com profile)",
    "followers": 1,
    "likes_total": 36,
@@ -215,7 +215,7 @@
   },
   "instagram": {
    "status": "ok",
-   "read_at": "08/12 05:12",
+   "read_at": "08/12 04:12",
    "followers": 236,
    "source": "Instagram Graph API — عبر صفحة «ليه» (قراءة مباشرة)",
    "videos": [
@@ -336,17 +336,17 @@
    },
    "note": "الأرقام من Instagram Graph API: المتابعين وعدد الريلز من الحساب، والمشاهدات/اللايكات/الكومنتات/الوصول لآخر 30 يوم. صافي المتابعين مش متاح من الـAPI — بيتحسب من قراءاتنا اليومية.",
    "totals_asof": {
-    "views_30d": "08/12 05:12",
-    "likes_30d": "08/12 05:12",
-    "comments_30d": "08/12 05:12",
-    "reach_30d": "08/12 05:12",
-    "accounts_engaged_30d": "08/12 05:12",
-    "total_interactions_30d": "08/12 05:12",
-    "saves_30d": "08/12 05:12",
-    "shares_30d": "08/12 05:12",
-    "media_count": "08/12 05:12",
+    "views_30d": "08/12 04:12",
+    "likes_30d": "08/12 04:12",
+    "comments_30d": "08/12 04:12",
+    "reach_30d": "08/12 04:12",
+    "accounts_engaged_30d": "08/12 04:12",
+    "total_interactions_30d": "08/12 04:12",
+    "saves_30d": "08/12 04:12",
+    "shares_30d": "08/12 04:12",
+    "media_count": "08/12 04:12",
     "net_followers_30d": "08/12 02:12",
-    "lifetime_views": "08/12 05:12"
+    "lifetime_views": "08/12 04:12"
    },
    "stale": [],
    "partial": false
@@ -355,7 +355,7 @@
    "status": "ok",
    "followers": 5565,
    "followers_display": "5.6K",
-   "read_at": "08/12 05:12",
+   "read_at": "08/12 05:16",
    "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
    "videos": [
     {
@@ -439,13 +439,13 @@
     "net_followers_30d": 4
    },
    "totals_asof": {
-    "views_30d": "08/12 05:12",
-    "engagement_30d": "08/12 05:12",
-    "net_followers_30d": "08/12 05:12",
-    "followers": "08/12 05:12",
-    "watch_time": "08/12 05:12"
+    "views_30d": "08/12 05:16",
+    "engagement_30d": "08/12 05:16",
+    "net_followers_30d": "08/12 05:16",
+    "followers": "08/12 05:16",
+    "watch_time": "08/12 05:16"
    },
-   "followers_asof": "08/12 05:12",
+   "followers_asof": "08/12 05:16",
    "stale": [],
    "partial": false,
    "note": "الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels.",

@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-11T03:23:10.948982+02:00",
- "generated_label": "11/12 03:23",
+ "generated_at": "2026-12-11T03:39:01.092593+02:00",
+ "generated_label": "11/12 03:39",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
    "status": "ok",
    "followers": 4,
    "followers_display": null,
-   "read_at": "11/12 03:23",
+   "read_at": "11/12 03:39",
    "source": "YouTube Data API + Analytics API — قناة ليه !",
    "videos": [
     {
@@ -87,14 +87,14 @@
    },
    "note": "الأرقام من YouTube API: المشتركين وإجمالي المشاهدات من channels، ومشاهدات/لايكات/كومنتات كل فيديو من videos، وأرقام آخر 30 يوم من Analytics API. إجمالي مشاهدات القناة هو رقم يوتيوب نفسه، وبيتراجع لتحت أحيانًا لما يوتيوب بيراجع المشاهدات، فالنزول البسيط في الرقم مش خطأ في القراءة.",
    "totals_asof": {
-    "views_30d": "11/12 03:23",
-    "watch_minutes_30d": "11/12 03:23",
-    "likes_30d": "11/12 03:23",
-    "comments_30d": "11/12 03:23",
-    "subs_gained_30d": "11/12 03:23",
-    "subs_lost_30d": "11/12 03:23",
-    "channel_views": "11/12 03:23",
-    "video_count": "11/12 03:23"
+    "views_30d": "11/12 03:39",
+    "watch_minutes_30d": "11/12 03:39",
+    "likes_30d": "11/12 03:39",
+    "comments_30d": "11/12 03:39",
+    "subs_gained_30d": "11/12 03:39",
+    "subs_lost_30d": "11/12 03:39",
+    "channel_views": "11/12 03:39",
+    "video_count": "11/12 03:39"
    },
    "stale": [],
    "partial": false,

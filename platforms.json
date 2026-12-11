@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-11T04:26:37.219750+02:00",
- "generated_label": "11/12 04:26",
+ "generated_at": "2026-12-11T04:44:00.053502+02:00",
+ "generated_label": "11/12 04:44",
  "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
  "platforms": {
   "youtube": {
-   "status": "ok",
+   "status": "partial",
    "followers": 4,
    "followers_display": null,
    "read_at": "11/12 04:26",
@@ -85,7 +85,7 @@
     "channel_views": 1055,
     "video_count": 8
    },
-   "note": "الأرقام من YouTube API: المشتركين وإجمالي المشاهدات من channels، ومشاهدات/لايكات/كومنتات كل فيديو من videos، وأرقام آخر 30 يوم من Analytics API. إجمالي مشاهدات القناة هو رقم يوتيوب نفسه، وبيتراجع لتحت أحيانًا لما يوتيوب بيراجع المشاهدات، فالنزول البسيط في الرقم مش خطأ في القراءة.",
+   "note": "القراءة من المصدر فشلت دلوقتي — دي آخر أرقام مقروءة. الأرقام من YouTube API: المشتركين وإجمالي المشاهدات من channels، ومشاهدات/لايكات/كومنتات كل فيديو من videos، وأرقام آخر 30 يوم من Analytics API. إجمالي مشاهدات القناة هو رقم يوتيوب نفسه، وبيتراجع لتحت أحيانًا لما يوتيوب بيراجع المشاهدات، فالنزول البسيط في الرقم مش خطأ في القراءة.",
    "totals_asof": {
     "views_30d": "11/12 04:26",
     "watch_minutes_30d": "11/12 04:26",
@@ -97,7 +97,7 @@
     "video_count": "11/12 04:26"
    },
    "stale": [],
-   "partial": false,
+   "partial": true,
    "trend": {
     "views": null,
     "likes": null,
@@ -125,7 +125,7 @@
   },
   "tiktok": {
    "status": "ok",
-   "read_at": "11/12 04:12",
+   "read_at": "11/12 04:43",
    "source": "screen read (tiktok.com profile)",
    "followers": 2,
    "likes_total": 39,
@@ -197,7 +197,7 @@
      "comments": 4
     },
     "delta": {
-     "views": 5,
+     "views": 0,
      "likes": 0,
      "followers": 0,
      "count": 0,

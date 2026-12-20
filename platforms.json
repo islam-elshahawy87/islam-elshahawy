@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T15:58:52.157349+02:00",
-  "generated_label": "20/12 15:58",
+  "generated_at": "2026-12-20T16:12:47.664811+02:00",
+  "generated_label": "20/12 16:12",
   "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
   "platforms": {
     "youtube": {
@@ -125,7 +125,7 @@
     },
     "tiktok": {
       "status": "ok",
-      "read_at": "20/12 15:09",
+      "read_at": "20/12 16:12",
       "source": "screen read (tiktok.com profile)",
       "followers": 2,
       "likes_total": 39,

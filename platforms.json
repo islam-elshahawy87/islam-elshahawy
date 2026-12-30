@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-30T12:27:08.985746+02:00",
-  "generated_label": "30/12 12:27",
+  "generated_at": "2026-12-30T12:32:22.748770+02:00",
+  "generated_label": "30/12 12:32",
   "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
   "platforms": {
     "youtube": {
       "status": "ok",
       "followers": 18,
       "followers_display": null,
-      "read_at": "30/12 12:26",
+      "read_at": "30/12 12:31",
       "source": "screen read (youtube.com channel page)",
       "videos": [
         {
@@ -56,7 +56,7 @@
     },
     "tiktok": {
       "status": "ok",
-      "read_at": "30/12 12:27",
+      "read_at": "30/12 12:32",
       "source": "screen read (tiktok.com profile)",
       "followers": 4,
       "likes_total": 43,
@@ -135,7 +135,7 @@
     },
     "instagram": {
       "status": "ok",
-      "read_at": "30/12 12:26",
+      "read_at": "30/12 12:31",
       "followers": 236,
       "source": "screen read (instagram.com profile)",
       "totals": {
@@ -169,85 +169,11 @@
       "stale": []
     },
     "facebook": {
-      "status": "partial",
-      "followers": 5566,
-      "followers_display": "5.6K",
-      "read_at": "08/12 17:13",
-      "source": "Meta Graph API — تطبيق Islam dashboard (قراءة مباشرة، آخر 30 يوم)",
-      "videos": [
-        {
-          "title": "بتشتري حاجة وبعدين تتركن؟ السبب مش إنك مبذر.",
-          "published": "06/12 21:30",
-          "views": 107,
-          "comments": 0,
-          "likes": null,
-          "engagement": null
-        },
-        {
-          "title": "بتشتري حاجة وبعدين تتركن؟ السبب مش إنك مبذر.",
-          "published": "06/12 21:28",
-          "views": 141,
-          "comments": 0,
-          "likes": null,
-          "engagement": null
-        },
-        {
-          "title": "ليه بنحس إن الوقت بيجري كل ما نكبر؟",
-          "published": "05/12 21:41",
-          "views": 64,
-          "comments": 0,
-          "likes": null,
-          "engagement": null
-        },
-        {
-          "title": "ليه بنخاف من رأي الناس؟",
-          "published": "04/12 20:40",
-          "views": 1235,
-          "comments": 0,
-          "likes": null,
-          "engagement": null
-        },
-        {
-          "title": "ليه صوتنا بيبان غريب في التسجيل؟",
-          "published": "03/12 20:49",
-          "views": 258,
-          "comments": 0,
-          "likes": null,
-          "engagement": null
-        },
-        {
-          "title": "ليه بنتخانق على حاجات تافهة؟ غالبًا مش بسبب الحاجة نفسها، إحنا تعبانين أو جعانين أو مضغوطي",
-          "published": "02/12 23:00",
-          "views": 235,
-          "comments": 0,
-          "likes": null,
-          "engagement": null
-        },
-        {
-          "title": "سخونية الطفل في الموسم ده غالبا فيروس موسمي، ومش كل سخونية محتاجة مضاد حيوي. سوائل، راحة، ",
-          "published": "02/12 17:41",
-          "views": 320,
-          "comments": 1,
-          "likes": null,
-          "engagement": null
-        },
-        {
-          "title": "ليه بنقارن نفسنا بالناس؟ 👀",
-          "published": "01/12 21:22",
-          "views": 315,
-          "comments": 0,
-          "likes": null,
-          "engagement": null
-        },
-        {
-          "title": "ليه بنسهر وإحنا تعبانين؟ 🌙",
-          "published": "30/11 21:48",
-          "views": 340,
-          "comments": 0,
-          "likes": null,
-          "engagement": null
-        }
-      ],
+      "status": "ok",
+      "followers": null,
+      "followers_display": "5.5K",
+      "read_at": "30/12 12:32",
+      "source": "screen read (facebook.com profile)",
       "totals": {
         "views_30d": 3238,
         "watch_time": "3 ساعة 2 دقيقة",
@@ -264,31 +190,7 @@
       },
       "followers_asof": "08/12 17:13",
       "stale": [],
-      "partial": true,
-      "note": "القراءة من المصدر فشلت دلوقتي — دي آخر أرقام مقروءة. الأرقام من Graph API: المتابعين من followers_count، المشاهدات من page_media_view (30 يوم)، وقت المشاهدة من page_video_view_time، التفاعل من page_post_engagements (30 يوم)، صافي المتابعين = فرق page_follows خلال نفس الـ30 يوم، ومشاهدات كل ريل من video_reels.",
-      "trend": {
-        "views": 22850,
-        "engagement": null,
-        "followers": 0,
-        "likes": null,
-        "comments": 0,
-        "delta": {
-          "views": 3199,
-          "followers": 4,
-          "engagement": 61,
-          "net": 0,
-          "count": 0,
-          "comments": 0
-        },
-        "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم",
-        "prev": {
-          "net": 4,
-          "count": 9,
-          "comments": 1
-        },
-        "net": 0,
-        "count": 0
-      }
+      "note": "فيسبوك بقى بروفايل مش صفحة، وميتا مش بتسمح للـAPI يقرا بروفايلات. الرقم من صفحة البروفايل ومقرّب زي ما فيسبوك بيعرضه. مشاهدات/تفاعل/ريلز آخر ٣٠ يوم محتاجة صفحة أو توكن."
     }
   }
 }

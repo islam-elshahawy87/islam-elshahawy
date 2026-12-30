@@ -1,78 +1,34 @@
 {
-  "generated_at": "2026-12-30T12:26:23.754888+02:00",
-  "generated_label": "30/12 12:26",
+  "generated_at": "2026-12-30T12:27:08.985746+02:00",
+  "generated_label": "30/12 12:27",
   "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
   "platforms": {
     "youtube": {
-      "status": "partial",
-      "followers": 4,
+      "status": "ok",
+      "followers": 18,
       "followers_display": null,
-      "read_at": "11/12 04:26",
-      "source": "YouTube Data API + Analytics API — قناة ليه !",
+      "read_at": "30/12 12:26",
+      "source": "screen read (youtube.com channel page)",
       "videos": [
         {
-          "title": "ليه صوتك بيبان غريب؟ السبب في عضم راسك | ليه #7",
-          "published": "07/12 11:18",
-          "views": 1,
-          "likes": 0,
-          "comments": 0,
-          "engagement": null
+          "title": "الحرية مش إنك تطير بعيد..",
+          "published": "",
+          "views": 825
         },
         {
-          "title": "ليه بنخاف من رأي الناس؟ مش عشان احنا ضعيفين | ليه #8",
-          "published": "07/12 11:13",
-          "views": 1,
-          "likes": 0,
-          "comments": 0,
-          "engagement": null
+          "title": "المكالمة الأخيرة | THE LAST CALL",
+          "published": "",
+          "views": 117
         },
         {
-          "title": "بتشتري حاجة وبعدين تتركن؟ السبب مش إنك مبذر.",
-          "published": "06/12 21:21",
-          "views": 40,
-          "likes": 1,
-          "comments": 0,
-          "engagement": null
+          "title": "قبل ما تصحى الدنيا | مرايا",
+          "published": "",
+          "views": 718
         },
         {
-          "title": "ليه بنحس إن الوقت بيجري كل ما نكبر؟",
-          "published": "05/12 21:27",
-          "views": 502,
-          "likes": 10,
-          "comments": 0,
-          "engagement": null
-        },
-        {
-          "title": "ليه بنتخانق على حاجات تافهة؟ | ليه #3 #shorts",
-          "published": "02/12 23:00",
-          "views": 90,
-          "likes": 0,
-          "comments": 0,
-          "engagement": null
-        },
-        {
-          "title": "سخونية الطفل في الموسم ده غالبا فيروس موسمي #shorts",
-          "published": "02/12 17:35",
-          "views": 4,
-          "likes": 0,
-          "comments": 0,
-          "engagement": null
-        },
-        {
-          "title": "ليه بنقارن نفسنا بالناس؟ | ليه #2",
-          "published": "01/12 21:07",
-          "views": 108,
-          "likes": 2,
-          "comments": 0,
-          "engagement": null
-        },
-        {
-          "title": "ليه بنسهر وإحنا تعبانين؟ | ليه #1",
-          "published": "01/12 16:37",
-          "views": 311,
-          "likes": 2,
-          "comments": 0,
-          "engagement": null
+          "title": "هنا.. لسه للحياة طعم تاني! 🌿❤️",
+          "published": "",
+          "views": 997
         }
       ],
       "totals": {
@@ -82,10 +38,10 @@
         "comments_30d": 0,
         "subs_gained_30d": 4,
         "subs_lost_30d": 0,
-        "channel_views": 1055,
-        "video_count": 8
+        "channel_views": 2657,
+        "video_count": 4
       },
-      "note": "القراءة من المصدر فشلت دلوقتي — دي آخر أرقام مقروءة. الأرقام من YouTube API: المشتركين وإجمالي المشاهدات من channels، ومشاهدات/لايكات/كومنتات كل فيديو من videos، وأرقام آخر 30 يوم من Analytics API. إجمالي مشاهدات القناة هو رقم يوتيوب نفسه، وبيتراجع لتحت أحيانًا لما يوتيوب بيراجع المشاهدات، فالنزول البسيط في الرقم مش خطأ في القراءة.",
+      "note": "الأرقام من صفحة القناة العامة: المشتركين، عدد الفيديوهات، ومشاهدات كل فيديو. مشاهدات/لايكات آخر ٣٠ يوم محتاجة YouTube Analytics.",
       "totals_asof": {
         "views_30d": "11/12 04:26",
         "watch_minutes_30d": "11/12 04:26",
@@ -96,36 +52,11 @@
         "channel_views": "11/12 04:26",
         "video_count": "11/12 04:26"
       },
-      "stale": [],
-      "partial": true,
-      "trend": {
-        "views": null,
-        "likes": null,
-        "comments": null,
-        "followers": 0,
-        "delta": {
-          "views": 512,
-          "likes": 4,
-          "followers": 0,
-          "net": 0,
-          "count": 0
-        },
-        "prev": {
-          "views_30d": 0,
-          "likes_30d": 0,
-          "comments_30d": 0,
-          "followers": 4,
-          "net": 3,
-          "count": 10
-        },
-        "window": "آخر 30 يوم مقابل الـ30 اللي قبلهم",
-        "net": 0,
-        "count": 0
-      }
+      "stale": []
     },
     "tiktok": {
       "status": "ok",
-      "read_at": "30/12 12:07",
+      "read_at": "30/12 12:27",
       "source": "screen read (tiktok.com profile)",
       "followers": 4,
       "likes_total": 43,
@@ -203,93 +134,10 @@
       "posts_read_at": "30/12 12:08"
     },
     "instagram": {
-      "status": "partial",
-      "read_at": "08/12 17:13",
+      "status": "ok",
+      "read_at": "30/12 12:26",
       "followers": 236,
-      "source": "Instagram Graph API — عبر صفحة «ليه» (قراءة مباشرة)",
-      "videos": [
-        {
-          "id": "DgnnLq5jwx2",
-          "title": "بتشتري حاجة وبعدين تتركن؟ السبب مش إنك مبذر.",
-          "published": "06/12 21:32",
-          "views": 114,
-          "likes": 2,
-          "comments": 0,
-          "url": "https://www.instagram.com/reel/DgnnLq5jwx2/"
-        },
-        {
-          "id": "Dgnm8xOE93b",
-          "title": "بتشتري حاجة وبعدين تتركن؟ السبب مش إنك مبذر.",
-          "published": "06/12 21:30",
-          "views": 80,
-          "likes": 2,
-          "comments": 0,
-          "url": "https://www.instagram.com/reel/Dgnm8xOE93b/"
-        },
-        {
-          "id": "DglD0ISjPvd",
-          "title": "ليه بنحس إن الوقت بيجري كل ما نكبر؟",
-          "published": "05/12 21:44",
-          "views": 107,
-          "likes": 1,
-          "comments": 0,
-          "url": "https://www.instagram.com/reel/DglD0ISjPvd/"
-        },
-        {
-          "id": "DgiZ7dKvwxn",
-          "title": "ليه بنخاف من رأي الناس؟",
-          "published": "04/12 21:00",
-          "views": 8,
-          "likes": 0,
-          "comments": 0,
-          "url": "https://www.instagram.com/reel/DgiZ7dKvwxn/"
-        },
-        {
-          "id": "Dgf1Ij2BCkd",
-          "title": "ليه صوتنا بيبان غريب في التسجيل؟",
-          "published": "03/12 21:00",
-          "views": 116,
-          "likes": 0,
-          "comments": 0,
-          "url": "https://www.instagram.com/reel/Dgf1Ij2BCkd/"
-        },
-        {
-          "id": "DgdeE8zBPDx",
-          "title": "ليه بنتخانق على حاجات تافهة؟ غالبًا مش بسبب الحاجة نفسها، إحنا تعبانين أو جعانين أو مضغوطي",
-          "published": "02/12 23:00",
-          "views": 88,
-          "likes": 0,
-          "comments": 0,
-          "url": "https://www.instagram.com/reel/DgdeE8zBPDx/"
-        },
-        {
-          "id": "Dgc5ImrtyqN",
-          "title": "سخونية الطفل في الموسم ده غالبا فيروس موسمي، ومش كل سخونية محتاجة مضاد حيوي. سوائل، راحة، ",
-          "published": "02/12 17:37",
-          "views": 121,
-          "likes": 1,
-          "comments": 0,
-          "url": "https://www.instagram.com/reel/Dgc5ImrtyqN/"
-        },
-        {
-          "id": "DgasHJlt0Y7",
-          "title": "ليه بنقارن نفسنا بالناس؟ 👀",
-          "published": "01/12 21:05",
-          "views": 79,
-          "likes": 0,
-          "comments": 0,
-          "url": "https://www.instagram.com/reel/DgasHJlt0Y7/"
-        },
-        {
-          "id": "DgYMbQ6ocja",
-          "title": "ليه بنسهر وإحنا تعبانين؟ 🌙",
-          "published": "30/11 21:50",
-          "views": 208,
-          "likes": 4,
-          "comments": 0,
-          "url": "https://www.instagram.com/reel/DgYMbQ6ocja/"
-        }
-      ],
+      "source": "screen read (instagram.com profile)",
       "totals": {
         "views_30d": 921,
         "likes_30d": 10,
@@ -301,29 +149,10 @@
         "shares_30d": 8,
         "media_count": 9,
         "net_followers_30d": null,
-        "lifetime_views": 921
+        "lifetime_views": 921,
+        "video_count": 4
       },
-      "trend": {
-        "views": 4,
-        "likes": 0,
-        "comments": null,
-        "delta": {
-          "views": 9,
-          "likes": 0,
-          "followers": 0,
-          "count": 0
-        },
-        "window": "آخر 30 يوم",
-        "prev": {
-          "views_30d": 204,
-          "likes_30d": 5,
-          "followers": 236,
-          "count": 9
-        },
-        "followers": 0,
-        "count": 0
-      },
-      "note": "القراءة من المصدر فشلت دلوقتي — دي آخر أرقام مقروءة. الأرقام من Instagram Graph API: المتابعين وعدد الريلز من الحساب، والمشاهدات/اللايكات/الكومنتات/الوصول لآخر 30 يوم (من 30 يوم لليوم اللي قبله). صافي المتابعين مش متاح من الـAPI — بيتحسب من قراءاتنا اليومية.",
+      "note": "الأرقام من صفحة الحساب العامة: المتابعين وعدد المنشورات. مشاهدات/لايكات/كومنتات آخر ٣٠ يوم محتاجة توكن ميتا.",
       "totals_asof": {
         "views_30d": "08/12 17:13",
         "likes_30d": "08/12 17:13",
@@ -337,8 +166,7 @@
         "net_followers_30d": "08/12 02:12",
         "lifetime_views": "08/12 17:13"
       },
-      "stale": [],
-      "partial": true
+      "stale": []
     },
     "facebook": {
       "status": "partial",

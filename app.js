@@ -2,11 +2,12 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var TG='https://t.me/instinct_telegram_bot';
-var AV='20261207y';
+var AV='20261230a';
 (function(){var v=document.getElementById('vnum');if(v)v.textContent=AV})();
 function tg(t){return TG+'?text='+encodeURIComponent(t)}
 function tgBtn(t){return '<a class="tgb" href="'+tg(t)+'">كلمني عن ده</a>'}
 var D=null,page='home',view='cards';
+var PW=null,SRV=null,SYNC='data.enc',GHREPO='islam-elshahawy87/islam-elshahawy',GHPATH='data.enc',GHSHA=null;
 function b64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var LS='amrlocal',MODE='login',KEY=null,SALT=null,IT=200000;
@@ -30,10 +31,59 @@ async function seal(data){var iv=crypto.getRandomValues(new Uint8Array(12));
  var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},KEY,new TextEncoder().encode(JSON.stringify(data)));
  localStorage.setItem(LS,JSON.stringify({salt:rawStr(SALT),iv:rawStr(iv),it:IT,ct:rawStr(ct)}))}
 async function after(remember){if(remember)localStorage.setItem('amrk',rawStr(await crypto.subtle.exportKey('raw',KEY)));else localStorage.removeItem('amrk')}
-async function setup(pw,remember){SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await kdf(pw,SALT,IT);D={empty:true};await seal(D);await after(remember)}
-async function login(pw,remember){try{var L=JSON.parse(localStorage.getItem(LS));SALT=b64(L.salt);IT=L.it;KEY=await kdf(pw,SALT,IT);D=await dec(KEY,b64(L.iv),b64(L.ct));await after(remember);return true}catch(e){return false}}
+async function setup(pw,remember){SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await kdf(pw,SALT,IT);PW=pw;D={empty:true};await seal(D);await after(remember)}
+async function login(pw,remember){try{var L=JSON.parse(localStorage.getItem(LS));SALT=b64(L.salt);IT=L.it;KEY=await kdf(pw,SALT,IT);D=await dec(KEY,b64(L.iv),b64(L.ct));PW=pw;await after(remember);return true}catch(e){return false}}
 async function tryStored(){var s=localStorage.getItem('amrk'),l=localStorage.getItem(LS);if(!s||!l)return false;try{var L=JSON.parse(l);SALT=b64(L.salt);IT=L.it;
  KEY=await crypto.subtle.importKey('raw',b64(s),'AES-GCM',true,['encrypt','decrypt']);D=await dec(KEY,b64(L.iv),b64(L.ct));return true}catch(e){return false}}
+
+/* ---------- مزامنة مع السيرفر: نسخة مشفّرة على الريبو ---------- */
+function b64u(s){return btoa(unescape(encodeURIComponent(s)))}
+function syncTok(){return localStorage.getItem('ghsync')||''}
+function stampNum(s){var m=/^(\d{1,2})\/(\d{1,2}) (\d{2}):(\d{2})$/.exec(s||'');if(!m)return 0;var y=new Date().getFullYear();
+ return Date.UTC(y,parseInt(m[2],10)-1,parseInt(m[1],10),parseInt(m[3],10)-2,parseInt(m[4],10))}
+async function envelope(){var iv=crypto.getRandomValues(new Uint8Array(12));
+ var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},KEY,new TextEncoder().encode(JSON.stringify(D)));
+ return {app:'islam-dashboard',kind:'sync',v:1,saved_at:D.generated_label||'',stamp:new Date().toISOString(),salt:rawStr(SALT),it:IT,iv:rawStr(iv),ct:rawStr(ct)}}
+async function keyFor(env){try{if(env.salt===rawStr(SALT))return KEY;if(!PW)return null;return await kdf(PW,b64(env.salt),env.it||IT)}catch(e){return null}}
+async function fetchServer(){try{var r=await fetch(SYNC+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)return null;var t=await r.text();return JSON.parse(t)}catch(e){return null}}
+async function pullSync(silent){var env=await fetchServer();if(!env||!env.ct){if(!silent)rfMsg('مفيش نسخة على السيرفر لسه. اعمل «زامن دلوقتي» من تاب نسخة احتياطية.');return}
+ var srv=stampNum(env.saved_at),loc=stampNum(D&&D.generated_label);
+ if(srv&&loc&&srv<=loc){SRV=null;if(!silent)rfMsg('السيرفر مش أحدث من اللي على الجهاز ('+(env.saved_at||'—')+').');if(page==='backup')render();return}
+ var key=await keyFor(env);if(!key){SRV=env;rfMsg('فيه نسخة أحدث على السيرفر ('+(env.saved_at||'—')+'). ادخل بالكود تاني عشان تفتحها.');if(page==='backup')render();return}
+ try{var d=await dec(key,b64(env.iv),b64(env.ct));if(!valid(d))throw 0;D=d;await seal(D);SRV=null;var st=$('stamp');if(st)st.textContent='آخر تحديث للبيانات '+(D.generated_label||'—');render();rfMsg('اتفتحت نسخة السيرفر ('+(env.saved_at||'—')+').',1)}
+ catch(e){rfMsg('النسخة اللي على السيرفر مش بتتفتح بالكود ده.')}}
+async function pushSync(){var b=document.querySelector('[data-sync="push"]');if(b&&b.disabled)return;if(b){b.disabled=true;b.textContent='بيزامن…'}
+ try{
+  var env=await envelope(),tok=syncTok();
+  if(!tok){var blob=new Blob([JSON.stringify(env)],{type:'application/json'}),a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='data.enc';document.body.appendChild(a);a.click();
+   setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},60000);
+   bkMsg('bkmsg2','نزّلنا الملف المشفّر (data.enc). ضيف مفتاح النشر من الكارت اللي تحت عشان يتم الرفع لوحده بعد كده.',true);return}
+  var api='https://api.github.com/repos/'+GHREPO+'/contents/'+GHPATH;
+  var hd={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+  try{var g=await fetch(api+'?ref=main',{headers:hd,cache:'no-store'});if(g.ok){var gj=await g.json();GHSHA=gj.sha}if(g.status===404)GHSHA=null}catch(e){}
+  var body={message:'dashboard: sync data '+env.saved_at,content:b64u(JSON.stringify(env)),branch:'main'};
+  if(GHSHA)body.sha=GHSHA;
+  var r=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok){var t='';try{t=(await r.json()).message||''}catch(e){}
+   bkMsg('bkmsg2','الرفع فشل ('+r.status+'). '+t+(r.status===401||r.status===403?' — المفتاح مش شغال أو مش عنده صلاحية كتابة.':''),false);return}
+  localStorage.setItem('amrsync',env.saved_at||new Date().toISOString());
+  bkMsg('bkmsg2','اتزامن ✓ — النسخة المشفّرة على السيرفر بقت '+env.saved_at+'.',true);render()
+ }catch(e){bkMsg('bkmsg2','حصلت مشكلة في المزامنة: '+e,false)}
+ finally{var bb=document.querySelector('[data-sync="push"]');if(bb){bb.disabled=false;bb.textContent='زامن دلوقتي'}}}
+function syncCard(){var last=localStorage.getItem('amrsync')||'—',tok=!!syncTok();
+ return '<div class="card"><div class="ttl">مزامنة مع السيرفر</div>'
+ +'<p class="meta">اللي بيترفع نسخة مشفّرة بكودك — السيرفر مش بيشوف غير حروف مشفّرة. تفتحها من أي جهاز بنفس الكود.</p>'
+ +'<div class="meta">آخر مزامنة من الجهاز ده: '+esc(last)+'</div>'
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'
+ +'<button class="tgb" data-sync="push" style="padding:10px 16px">زامن دلوقتي</button>'
+ +'<button class="tgb" data-sync="pull" style="padding:10px 16px">نزّل نسخة السيرفر</button></div>'
+ +'<p id="bkmsg2" class="note" hidden></p>'
+ +'<p class="meta" style="margin-top:10px">'+(tok?'مفتاح النشر متسجّل على الجهاز ده ✓':'مفتاح النشر مش متسجّل — المزامنة هتنزّل ملف بدل ما ترفع.')+'</p>'
+ +'<input id="ghk" type="password" placeholder="مفتاح النشر (اختياري)" autocomplete="off" style="width:100%;padding:10px;border-radius:10px;border:1px solid #2a2a35;background:#0e0e12;color:inherit;margin-top:6px">'
+ +'<button class="tgb" data-sync="key" style="padding:8px 14px;margin-top:8px">حفظ المفتاح</button>'
+ +'<p class="note">المفتاح بيتخزن على الجهاز ده بس، ومش بيتبعت للسيرفر. تعمله من GitHub → Settings → Developer settings → Fine-grained tokens → صلاحية Contents: Read and write على ريبو islam-elshahawy.</p></div>'}
+
 function gateMode(){MODE=localStorage.getItem(LS)?'login':'setup';var s=MODE==='setup';$('pw2').hidden=!s;$('gsub').textContent=s?'حدد كود تدخل بيه. 6 حروف على الأقل. مفيش حد هيعرفه غيرك.':'ادخل الكود.';$('gbtn').textContent=s?'حفظ الكود ودخول':'دخول';$('pw').setAttribute('autocomplete',s?'new-password':'current-password')}
 function valid(j){return j&&j.app&&Array.isArray(j.projects)&&j.week&&j.totals&&Array.isArray(j.activity)&&Array.isArray(j.followups)&&Array.isArray(j.stale)&&Array.isArray(j.ideas)&&Array.isArray(j.smart)}
 async function doImport(file){var m=$('imsg');m.hidden=false;m.className='note';m.textContent='بقرا الملف...';
@@ -270,6 +320,7 @@ backup:function(){var np=0,nt=0;if(D&&D.projects){np=D.projects.length;D.project
   return '<h2>نسخة احتياطية</h2>'
   +'<p class="note">الكود بتاعك هو مفتاح التشفير. لو نسيته مفيش طريقة نرجّع البيانات من غيره — النسخة الاحتياطية هي الطريقة الوحيدة.</p>'
   +'<div class="card"><div class="ttl">تنزيل نسخة احتياطية</div><p class="meta">ملف واحد فيه بياناتك ('+nf(np)+' مشروع · '+nf(nt)+' مهمة) وكل ملفات المشاريع اللي على الجهاز ده.</p><button class="tgb" data-bkexp="1" style="padding:10px 16px">تنزيل النسخة</button><p id="bkmsg" class="note" hidden></p></div>'
+  +syncCard()
   +'<div class="card"><div class="ttl">استرجاع من نسخة احتياطية</div><p class="meta">اختار الملف اللي نزّلته قبل كده — بيرجّع المشاريع والمهام والملفات زي ما كانوا.</p><button class="tgb" data-bkimp="1" style="padding:10px 16px">استرجاع</button><input type="file" id="bkimp" accept=".json,application/json" hidden><p id="bkimsg" class="note" hidden></p></div>'
   +'<div class="card"><div class="ttl">تغيير الكود</div><p class="meta">الكود القديم، وبعده الكود الجديد مرتين. البيانات والملفات اللي على الجهاز بتفضل زي ما هي.</p>'
   +'<input id="ckOld" type="password" placeholder="الكود القديم" autocomplete="current-password" style="width:100%;padding:10px;border-radius:10px;border:1px solid #2a2a35;background:#0e0e12;color:inherit;margin-bottom:8px">'
@@ -333,7 +384,7 @@ function refreshNow(){var b=$('rf');if(!b||b.disabled)return;b.disabled=true;var
   s.textContent='آخر تحديث للبيانات '+(PL.generated_label||'—');
   if(prev&&PL.generated_at===prev){rfMsg('مفيش قراءة أحدث — آخر قراءة '+(PL.generated_label||'—')+'. فيسبوك ويوتيوب كل ١٥ دقيقة، وتيك توك وإنستجرام كل ساعة.')}
   else{rfMsg('اتحدّث — آخر قراءة '+(PL.generated_label||'—'),1)}})}
-function show(){normProj();loadPlat();$('gate').hidden=true;$('shell').hidden=false;$('stamp').textContent=D.empty?'مفيش بيانات':'آخر تحديث للبيانات '+D.generated_label;$('foot').textContent='Islam Elshahawy';render();check()}
+function show(){normProj();loadPlat();try{pullSync(true)}catch(e){};$('gate').hidden=true;$('shell').hidden=false;$('stamp').textContent=D.empty?'مفيش بيانات':'آخر تحديث للبيانات '+D.generated_label;$('foot').textContent='Islam Elshahawy';render();check()}
 function check(){if(!navigator.onLine){stale(true);return}
  fetch('manifest.webmanifest',{cache:'no-store'}).then(function(r){stale(!r.ok)}).catch(function(){stale(true)})}
 window.addEventListener('online',function(){check();loadPlat()});document.addEventListener('visibilitychange',function(){if(!document.hidden)loadPlat()});setInterval(function(){if(!document.hidden&&!$('shell').hidden)loadPlat()},300000);window.addEventListener('offline',check);
@@ -341,6 +392,12 @@ document.addEventListener('click',function(e){if(e.target&&e.target.id==='rf')re
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[data-web]'):null;if(!a)return;var w=a.getAttribute('data-web');setTimeout(function(){if(!document.hidden)window.open(w,'_blank')},1200)});
 document.addEventListener('change',function(e){if(e.target.id==='imp'&&e.target.files[0])doImport(e.target.files[0])});
 document.addEventListener('click',function(e){if(!e.target.closest)return;
+ var sy=e.target.closest('[data-sync]');if(sy){var k=sy.getAttribute('data-sync');
+  if(k==='push'){pushSync();return}
+  if(k==='pull'){pullSync(false);return}
+  if(k==='key'){var v=(document.getElementById('ghk')||{}).value||'';v=v.trim();
+   if(v.length<20){rfMsg('المفتاح قصير — الصقه كامل.');return}
+   localStorage.setItem('ghsync',v);render();rfMsg('اتحفظ المفتاح على الجهاز ده.',1);return}}
  var x=e.target.closest('[data-bkexp]');if(x){bkExport();return}
  var y=e.target.closest('[data-bkimp]');if(y){var i=document.getElementById('bkimp');if(i){i.value='';i.click()}return}
  var z=e.target.closest('[data-ckchg]');if(z){changeCode();return}});

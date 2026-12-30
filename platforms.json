@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-30T19:10:05.188236+02:00",
-  "generated_label": "30/12 19:10",
+  "generated_at": "2026-12-30T19:11:01.146377+02:00",
+  "generated_label": "30/12 19:11",
   "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
   "platforms": {
     "youtube": {
       "status": "ok",
       "followers": 18,
       "followers_display": null,
-      "read_at": "30/12 18:12",
+      "read_at": "30/12 19:08",
       "source": "screen read (youtube.com channel page)",
       "videos": [
         {

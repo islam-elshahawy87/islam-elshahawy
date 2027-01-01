@@ -1,13 +1,13 @@
 {
-  "generated_at": "2027-01-01T03:05:33.749900+02:00",
-  "generated_label": "01/01 03:05",
+  "generated_at": "2027-01-01T03:12:51.258683+02:00",
+  "generated_label": "01/01 03:12",
   "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
   "platforms": {
     "youtube": {
       "status": "ok",
       "followers": 18,
       "followers_display": null,
-      "read_at": "01/01 02:12",
+      "read_at": "01/01 03:11",
       "source": "screen read (youtube.com channel page)",
       "videos": [
         {
@@ -23,7 +23,7 @@
         {
           "title": "قبل ما تصحى الدنيا | مرايا",
           "published": "",
-          "views": 718
+          "views": 720
         },
         {
           "title": "هنا.. لسه للحياة طعم تاني! 🌿❤️",
@@ -38,7 +38,7 @@
         "comments_30d": 0,
         "subs_gained_30d": 4,
         "subs_lost_30d": 0,
-        "channel_views": 2832,
+        "channel_views": 2834,
         "video_count": 4
       },
       "note": "الأرقام من صفحة القناة العامة: المشتركين، عدد الفيديوهات، ومشاهدات كل فيديو. مشاهدات/لايكات آخر ٣٠ يوم محتاجة YouTube Analytics.",
@@ -56,7 +56,7 @@
     },
     "tiktok": {
       "status": "ok",
-      "read_at": "01/01 02:12",
+      "read_at": "01/01 03:11",
       "source": "screen read (tiktok.com profile)",
       "followers": 4,
       "likes_total": 43,
@@ -66,11 +66,11 @@
           "id": "7724697194875407623",
           "title": "الحرية مش إنك تطير بعيد.. الحرية إن بالك يبقى خفيف زي جناح النورس ده. سيب اللي يتعبك",
           "published": "29/12",
-          "views": 60,
+          "views": 61,
           "likes": 1,
           "comments": 0,
           "saves": 0,
-          "read_at": "01/01 02:13",
+          "read_at": "01/01 03:12",
           "url": "https://www.tiktok.com/@maraya_masr/video/7724697194875407623"
         },
         {
@@ -81,7 +81,7 @@
           "likes": 0,
           "comments": 0,
           "saves": 0,
-          "read_at": "01/01 02:13",
+          "read_at": "01/01 03:12",
           "url": "https://www.tiktok.com/@maraya_masr/video/7723894648602643720"
         },
         {
@@ -92,7 +92,7 @@
           "likes": 1,
           "comments": 3,
           "saves": 0,
-          "read_at": "01/01 02:13",
+          "read_at": "01/01 03:12",
           "url": "https://www.tiktok.com/@maraya_masr/video/7721834061454413063"
         },
         {
@@ -103,7 +103,7 @@
           "likes": 2,
           "comments": 1,
           "saves": 0,
-          "read_at": "01/01 02:13",
+          "read_at": "01/01 03:12",
           "url": "https://www.tiktok.com/@maraya_masr/video/7721723415438298375"
         }
       ],
@@ -131,11 +131,11 @@
       },
       "videos_read_at": "07/12 19:01",
       "note": "الحساب بقى @maraya_masr (اسم «مرايا») من 21/12 · ٨ فيديوهات قديمة متأرشفة (Only me)",
-      "posts_read_at": "01/01 02:13"
+      "posts_read_at": "01/01 03:12"
     },
     "instagram": {
       "status": "ok",
-      "read_at": "01/01 02:12",
+      "read_at": "01/01 03:11",
       "followers": 235,
       "source": "screen read (instagram.com profile)",
       "totals": {
@@ -172,7 +172,7 @@
       "status": "ok",
       "followers": null,
       "followers_display": "5.5K",
-      "read_at": "01/01 02:12",
+      "read_at": "01/01 03:11",
       "source": "screen read (facebook.com profile)",
       "totals": {
         "views_30d": 3238,

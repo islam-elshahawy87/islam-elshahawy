@@ -1,13 +1,13 @@
 {
-  "generated_at": "2027-01-01T23:09:14.135635+02:00",
-  "generated_label": "01/01 23:09",
+  "generated_at": "2027-01-01T23:13:06.775141+02:00",
+  "generated_label": "01/01 23:13",
   "source": "قراءة مباشرة من حسابات المنصات (قراءة فقط)",
   "platforms": {
     "youtube": {
       "status": "ok",
       "followers": 18,
       "followers_display": null,
-      "read_at": "01/01 22:22",
+      "read_at": "01/01 23:11",
       "source": "screen read (youtube.com channel page)",
       "videos": [
         {
@@ -18,12 +18,12 @@
         {
           "title": "المكالمة الأخيرة | THE LAST CALL",
           "published": "",
-          "views": 118
+          "views": 119
         },
         {
           "title": "قبل ما تصحى الدنيا | مرايا",
           "published": "",
-          "views": 721
+          "views": 723
         },
         {
           "title": "هنا.. لسه للحياة طعم تاني! 🌿❤️",
@@ -38,7 +38,7 @@
         "comments_30d": 0,
         "subs_gained_30d": 4,
         "subs_lost_30d": 0,
-        "channel_views": 2836,
+        "channel_views": 2839,
         "video_count": 4
       },
       "note": "الأرقام من صفحة القناة العامة: المشتركين، عدد الفيديوهات، ومشاهدات كل فيديو. مشاهدات/لايكات آخر ٣٠ يوم محتاجة YouTube Analytics.",
@@ -56,7 +56,7 @@
     },
     "tiktok": {
       "status": "ok",
-      "read_at": "01/01 22:22",
+      "read_at": "01/01 23:11",
       "source": "screen read (tiktok.com profile)",
       "followers": 4,
       "likes_total": 43,
@@ -70,7 +70,7 @@
           "likes": 1,
           "comments": 0,
           "saves": 0,
-          "read_at": "01/01 22:23",
+          "read_at": "01/01 23:13",
           "url": "https://www.tiktok.com/@maraya_masr/video/7724697194875407623"
         },
         {
@@ -81,7 +81,7 @@
           "likes": 0,
           "comments": 0,
           "saves": 0,
-          "read_at": "01/01 22:23",
+          "read_at": "01/01 23:13",
           "url": "https://www.tiktok.com/@maraya_masr/video/7723894648602643720"
         },
         {
@@ -92,7 +92,7 @@
           "likes": 1,
           "comments": 3,
           "saves": 0,
-          "read_at": "01/01 22:23",
+          "read_at": "01/01 23:13",
           "url": "https://www.tiktok.com/@maraya_masr/video/7721834061454413063"
         },
         {
@@ -103,7 +103,7 @@
           "likes": 2,
           "comments": 1,
           "saves": 0,
-          "read_at": "01/01 22:23",
+          "read_at": "01/01 23:13",
           "url": "https://www.tiktok.com/@maraya_masr/video/7721723415438298375"
         }
       ],
@@ -131,11 +131,11 @@
       },
       "videos_read_at": "07/12 19:01",
       "note": "الحساب بقى @maraya_masr (اسم «مرايا») من 21/12 · ٨ فيديوهات قديمة متأرشفة (Only me)",
-      "posts_read_at": "01/01 22:23"
+      "posts_read_at": "01/01 23:13"
     },
     "instagram": {
       "status": "ok",
-      "read_at": "01/01 22:22",
+      "read_at": "01/01 23:11",
       "followers": 235,
       "source": "screen read (instagram.com profile)",
       "totals": {
@@ -172,7 +172,7 @@
       "status": "ok",
       "followers": null,
       "followers_display": "5.5K",
-      "read_at": "01/01 22:22",
+      "read_at": "01/01 23:11",
       "source": "screen read (facebook.com profile)",
       "totals": {
         "views_30d": 3238,
